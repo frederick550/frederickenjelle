@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelle &amp; Frederick · Umbrië 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Forum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F2E7; --ink:#4F5130; --accent:#8C5F1F; --muted:#5E5F42; --line:#D8D2C0; --field:#FBF8F1;
+  --head:'Forum', 'Times New Roman', serif; --body:'EB Garamond', Georgia, serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.toggle:focus-visible{outline:none;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* language */
+html[lang="nl"] [lang="en"]{display:none!important}
+html[lang="en"] [lang="nl"]{display:none!important}
+
+/* layout */
+.page{position:relative;min-height:100vh;overflow-x:hidden;overflow-x:clip}
+.topbar{position:relative;z-index:2;display:flex;justify-content:flex-end;padding:10px 14px 0}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;min-width:44px;height:44px;font-family:var(--head);font-size:14px;letter-spacing:.22em;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.grid{position:relative;z-index:1;display:block}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 24px 0}
+.kicker{margin:0;font-family:var(--head);font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+
+/* arch */
+.arch{position:relative;width:214px;height:280px;margin-top:26px}
+.arch .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 97%);mask-image:linear-gradient(to bottom,#000 72%,transparent 97%)}
+.arch .lines path{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.6,.05,.3,1) .35s forwards}
+.arch .lines path+path{animation-delay:.55s}
+.arch .date{position:absolute;left:0;right:0;top:40px;margin:0;font-size:14px;letter-spacing:.32em;text-transform:uppercase;line-height:1.7}
+.arch img{position:absolute;width:320px;left:-53px;bottom:-30px;height:auto}
+.arch .sky{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.spark{fill:var(--accent);opacity:0;transform-box:fill-box;transform-origin:center;animation:twinkle 4.2s ease-in-out infinite}
+.s1{animation-delay:2.8s}.s2{animation-delay:3.6s;animation-duration:5s}.s3{animation-delay:4.4s;animation-duration:3.8s}.s4{animation-delay:5.1s}.s5{animation-delay:6s;animation-duration:5.4s}.s6{animation-delay:3.2s;animation-duration:4.8s}.s7{animation-delay:4.9s;animation-duration:3.6s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:.75;transform:scale(1) rotate(20deg)}60%{opacity:.55;transform:scale(.85) rotate(30deg)}}
+.fw{opacity:0;transform-box:fill-box;transform-origin:center;animation:burst 11s cubic-bezier(.15,.7,.3,1) infinite}
+.fw line{stroke:var(--accent);stroke-width:.8;stroke-linecap:round}
+.fw circle{fill:var(--accent)}
+.f1{animation-delay:3.4s}.f2{animation-delay:6.8s;animation-duration:12s}.f3{animation-delay:9.5s;animation-duration:13s}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}3%{opacity:.85}14%{opacity:.5;transform:scale(1)}22%,100%{opacity:0;transform:scale(1.12)}}
+.names{margin:50px 0 0;font-weight:400;font-size:30px;letter-spacing:.01em;line-height:1.15}
+.place{margin:8px 0 0;font-style:italic;font-size:17px}
+.horizon{display:block;width:120px;height:1px;background:var(--ink);margin:30px auto 0;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.5,.05,.2,1) 2.1s forwards}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(12px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.wash{opacity:0;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:wash 2.4s cubic-bezier(.45,.05,.3,1) 1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes wash{0%{opacity:1;-webkit-mask-position:100% 0;mask-position:100% 0}100%{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* menu */
+nav{padding:34px 20px 24px}
+.menu{list-style:none;margin:0 auto;padding:0;max-width:640px}
+.item{border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.toggle{width:100%;min-height:60px;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--head);font-size:21px;letter-spacing:.24em;text-transform:uppercase;padding:8px 0 8px .24em}
+.toggle .mark{position:relative;width:11px;height:11px;flex:none}
+.toggle .mark::before,.toggle .mark::after{content:"";position:absolute;left:0;top:5px;width:11px;height:1px;background:currentColor;transition:transform .4s ease}
+.toggle .mark::after{transform:rotate(90deg)}
+.toggle[aria-expanded="true"] .mark::after{transform:rotate(0)}
+.toggle[aria-expanded="true"]{color:var(--accent)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s cubic-bezier(.45,0,.2,1)}
+.panel.open{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.inner{padding:6px 4px 38px;text-align:center;opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .6s ease}
+.panel.open .inner{opacity:1;transform:none;transition-delay:.18s}
+.inner p{margin:0 auto 14px;max-width:34em}
+.lead{font-size:18px}
+.h3{margin:30px 0 10px;font-family:var(--head);font-weight:400;font-size:18px;letter-spacing:.24em;text-transform:uppercase}
+.small{font-size:16px;color:var(--muted)}
+.ital{font-style:italic}
+
+/* programme */
+.day{margin:30px auto 0;max-width:400px}
+.day h3{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.ico{display:block;width:56px;height:56px;margin:0 auto 8px}
+.ico path{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.panel.open .ico path{animation:draw 1.6s cubic-bezier(.5,.1,.3,1) .25s forwards}
+.panel.open .day:nth-of-type(3) .ico path{animation-delay:.5s}
+.panel.open .day:nth-of-type(5) .ico path{animation-delay:.75s}
+.panel.open .day:nth-of-type(7) .ico path{animation-delay:1s}
+
+
+.day.sat .dress{color:#24251B}
+.day.sat .ico path{stroke:#8B8476}
+.day.sun h3{border-bottom:0;padding-bottom:0;margin-bottom:10px}
+.ico.pool path{stroke:url(#rbg);stroke-width:1.25}
+.rainbow{display:flex;height:3px;margin:0 0 16px}
+.rainbow span{flex:1;transform:scaleX(0);transform-origin:left}
+.panel.open .rainbow span{animation:grow .5s ease forwards}
+.panel.open .rainbow span:nth-child(2){animation-delay:.08s}.panel.open .rainbow span:nth-child(3){animation-delay:.16s}.panel.open .rainbow span:nth-child(4){animation-delay:.24s}.panel.open .rainbow span:nth-child(5){animation-delay:.32s}.panel.open .rainbow span:nth-child(6){animation-delay:.4s}
+.ico path.sp{stroke:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;transform-box:fill-box;transform-origin:center}
+.panel.open .ico path.sp{animation:twinkle 3.6s ease-in-out 1.2s infinite}
+.has-cover{--ch:min(118vw,620px)}.has-cover.cv-v{--ch:68vw}
+.cover{display:grid;grid-template-rows:0fr;margin:0 calc(50% - 50vw);transition:grid-template-rows .75s cubic-bezier(.45,0,.2,1),margin-top .75s cubic-bezier(.45,0,.2,1)}
+.cover>div{overflow:hidden}
+.cover figure{position:relative;margin:0;height:var(--ch);overflow:hidden}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.cover figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,27,17,0) 40%,rgba(28,27,17,.58))}
+.cover figcaption{position:absolute;left:0;right:0;bottom:24px;z-index:1;text-align:center;color:#F7F2E7;font-style:italic;font-size:16px;opacity:0;transition:opacity .3s ease}
+.has-cover.is-open .cover{grid-template-rows:1fr;margin-top:-60px}
+.has-cover.is-open .cover img{transform:scale(1)}
+.has-cover.is-open .cover figcaption{opacity:.95;transition:opacity .6s ease .45s}
+.has-cover .toggle{position:relative;z-index:2;transition:transform .75s cubic-bezier(.45,0,.2,1),color .45s ease .1s}
+.has-cover.is-open .toggle{transform:translateY(calc(var(--ch) - 104px));color:#F7F2E7}
+.has-cover.is-open{border-top-color:transparent}
+.has-cover .inner{padding-top:30px}
+.still,.still *{transition:none!important}
+.part{font-family:var(--head);font-weight:400;font-size:22px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:var(--accent);margin:56px 0 18px}
+.part:first-child{margin-top:4px}
+.part::after{content:"";display:block;width:36px;height:1px;background:currentColor;margin:14px auto 0;opacity:.7}
+.dc{display:flex;justify-content:center;gap:clamp(22px,7vw,48px);margin:6px 0 30px}
+.dc>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dd{font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.dv{font-family:var(--head);font-size:26px;letter-spacing:.06em}
+.settled .menu .item{animation:none;opacity:1;transform:none}
+.more{margin:52px -4px 0}
+.more ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.more li{border-top:1px solid var(--line)}
+.more button{width:100%;min-height:60px;background:none;border:0;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--head);font-size:21px;letter-spacing:.24em;text-transform:uppercase;padding:8px 0 8px .24em}
+.more .mark{position:relative;width:11px;height:11px;flex:none}
+.more .mark::before,.more .mark::after{content:"";position:absolute;left:0;top:5px;width:11px;height:1px;background:currentColor}
+.more .mark::after{transform:rotate(90deg)}
+.more button:focus{outline:none}.more button:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.ico.spritz{width:42px;height:63px;margin-bottom:10px}
+.ico.spritz path{stroke:#C9662F}
+.ico.spritz{overflow:visible}
+.ico text{font-family:var(--head);font-size:16.5px;letter-spacing:.08em}
+.ico .w1{fill:#C9662F;stroke:#C9662F;stroke-width:2px;stroke-linejoin:round}
+.ico .w2{fill:var(--bg)}
+.ico .word{opacity:0}
+.panel.open .ico .word{animation:fadein .9s ease 1.3s forwards}
+@keyframes fadein{to{opacity:1}}
+.bar-btn{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.3em}
+.bar-btn i{display:block;width:18px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+.sheet button{background:none;border:0;cursor:pointer;color:var(--ink)}
+.sheet-x{position:absolute;top:4px;right:8px;width:48px;height:48px}
+.sheet-x i{position:relative;display:block;width:20px;height:20px;margin:auto}
+.sheet-x i::before,.sheet-x i::after{content:"";position:absolute;left:0;top:10px;width:20px;height:1px;background:currentColor;transform:rotate(45deg)}
+.sheet-x i::after{transform:rotate(-45deg)}
+.sheet-k{font-family:var(--head);font-size:13px;letter-spacing:.32em;padding:8px 0 8px .32em;text-transform:uppercase;color:var(--accent)!important;margin:0 0 20px}
+.sheet ul{list-style:none;margin:0;padding:0;text-align:center}
+.sheet li button{font-family:var(--head);font-size:23px;letter-spacing:.24em;padding:13px 0 13px .24em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1),color .3s ease}
+.sheet.open li button{opacity:1;transform:none}
+.sheet.open li:nth-child(2) button{transition-delay:.04s}.sheet.open li:nth-child(3) button{transition-delay:.08s}.sheet.open li:nth-child(4) button{transition-delay:.12s}.sheet.open li:nth-child(5) button{transition-delay:.16s}.sheet.open li:nth-child(6) button{transition-delay:.2s}
+.sheet li button.cur{color:var(--accent)}
+.sheet-lang{margin-top:34px;display:flex;gap:8px;align-items:center;font-size:14px}
+.sheet-lang button{font:inherit;letter-spacing:.2em;opacity:.5;padding:6px 4px 4px}
+.sheet-lang button[aria-pressed="true"]{opacity:1;border-bottom:1px solid currentColor}
+.sheet button:focus{outline:none}
+.sheet button:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.toggle .mark,.more .mark{display:none}
+
+
+.map{display:block;width:100%;max-width:440px;margin:0 auto;overflow:visible}
+.map .ln,.map .lk,.map .rv,.map .rd,.map .lc,.map .wv,.map .hl,.map .cy,.map .na path,.map .ring{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.map .lk{stroke-width:.9}
+.map .rv{stroke:#7C8A8E;stroke-width:1.1}
+.map .rd{stroke:var(--ink);stroke-width:.9;stroke-dasharray:4 3;opacity:.75}
+.map .lc{stroke:var(--accent);stroke-width:1.1;stroke-dasharray:1.5 3}
+.map .wv{stroke:#7C8A8E;opacity:.6}
+.map .hl,.map .cy{stroke:#8C8A6A;stroke-width:.9}
+.map .dt{fill:var(--ink)}
+.map .pl path{fill:var(--ink)}
+.map .na path{fill:var(--ink);stroke:none}
+.map .lb{paint-order:stroke;stroke:#F4EEDF;stroke-width:4px;stroke-linejoin:round;font-family:Forum;font-size:13px;letter-spacing:.06em;fill:var(--ink)}
+.map .sm{font-size:11.5px}.map .xs{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.map .it{font-family:'EB Garamond';font-style:italic;font-size:12px;letter-spacing:0;fill:#6E6F55}
+.map text.sea{font-family:'EB Garamond';font-style:italic;font-size:13px;letter-spacing:.12em;fill:#7C8A8E}
+.map .big{font-size:16px;fill:var(--accent);letter-spacing:.08em}
+.map .st{fill:var(--accent)}.map .ring{stroke:var(--accent);stroke-width:.8}
+.map .rvl{fill:#7C8A8E}
+.map .plf{fill:var(--ink)}
+.map .lg .rd{opacity:.75}
+.map a.sm{cursor:pointer}
+.map a.sm:hover .big{text-decoration:underline}
+.map .land{fill:#F4EEDF}
+.map .sea{fill:#D7E3E2}
+.map .lk{fill:#C9DAD9;stroke:#7FA0A6}
+.map ellipse.ln{fill:#EFE7D3}
+.map .rv{stroke:#6F98A1;stroke-width:1.4}
+.map .wv{stroke:#8EAAAC;opacity:.9}
+.map .sea-l,.map .sea{}
+.map .hl{stroke:#9AA477}
+.map .cy{fill:#7E8B5A;stroke:#5E6B40}
+.map .frame{fill:none;stroke:#C9C1AA;stroke-width:1}
+.map .ibox{fill:#D7E3E2;stroke:#B9B29A;stroke-width:.8}
+.map .it-land{fill:#F4EEDF;stroke:var(--ink);stroke-width:.7;stroke-linejoin:round}
+.map .zoom{fill:rgba(140,95,31,.18);stroke:var(--accent);stroke-width:1.1}
+.map .it-dot{fill:var(--accent)}
+.map .it-l{font-size:9px}
+.map .sl{stroke:#D7E3E2}
+.map .it-l{stroke:#D7E3E2}
+.map .it-fr{fill:#E9E5D8;stroke:#9C9A85;stroke-width:.5}
+.map .dr{stroke-dasharray:1;stroke-dashoffset:1}
+.map.seen .dr{animation:draw 2.6s cubic-bezier(.5,.1,.3,1) forwards}
+.map.seen .rv{animation-delay:.5s}
+.map .lk,.map .rd,.map .lc,.map .wv,.map .deco,.map .pts,.map .sm,.map .lg,.map .na,.map ellipse.ln,.map .lb,.map .inset{opacity:0;transition:opacity 1.2s ease}
+.map.seen .lk,.map.seen .wv,.map.seen ellipse.ln,.map.seen .na,.map.seen .inset{opacity:1;transition-delay:.6s}
+.map.seen .rd,.map.seen .deco{opacity:1;transition-delay:1.2s}
+.map.seen .rd{opacity:.75}
+.map.seen .pts,.map.seen .lb,.map.seen .lg{opacity:1;transition-delay:1.6s}
+.map.seen .lc,.map.seen .sm{opacity:1;transition-delay:2.2s}
+.map .rg{fill:none;stroke:#A99F80;stroke-width:1;stroke-linecap:round;stroke-dasharray:.1 3.2}
+.map .rl{font-family:Forum;font-size:11px;letter-spacing:.42em;text-transform:uppercase;fill:#A39A7A;paint-order:stroke;stroke:#F4EEDF;stroke-width:4px;stroke-linejoin:round}
+.map .regions{opacity:0;transition:opacity 1.4s ease}
+.map.seen .regions{opacity:1;transition-delay:.9s}
+.mapfig{margin:44px -6px 6px}
+.mapfig figcaption{font-style:italic;font-size:15px;color:var(--muted);margin-top:6px}
+.count{margin:22px 0 0;font-family:var(--head);font-size:13px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--accent)}
+.count:empty{display:none}
+.count::before{content:"";display:block;width:28px;height:1px;background:currentColor;opacity:.6;margin:0 auto 16px}
+.stage{display:none}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,242,231,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .5s cubic-bezier(.45,0,.2,1)}
+.bar.show{transform:none}
+.bar button{background:none;border:0;color:var(--ink);cursor:pointer;font-family:var(--head);text-transform:uppercase;padding:10px 0}
+.bar-mono{font-size:15px;letter-spacing:.22em}
+.bar-cur{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--head);font-size:13px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--accent);white-space:nowrap;opacity:0;transition:opacity .3s ease}
+.bar-cur.on{opacity:1}
+.bar button:focus{outline:none}
+.bar button:focus-visible{outline:1px solid var(--line);outline-offset:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:22px;align-items:baseline;margin-bottom:12px;text-align:left}
+.row .t{text-align:right;font-variant-numeric:tabular-nums;font-size:18px;white-space:nowrap}
+.row .t.wrap{white-space:normal;text-wrap:balance;line-height:1.3}
+.row .e{font-size:18px;line-height:1.35;text-align:left}
+.row .d{display:block;text-wrap:balance;font-style:italic;font-size:15.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.dress{margin:12px 0 0!important;max-width:none!important;font-style:italic;font-size:16px;text-align:center;color:var(--accent)}
+.sep{display:none}
+
+/* travel table */
+.air{max-width:460px;margin:6px auto 18px;border-collapse:collapse;width:100%;font-size:16.5px}
+.air th{font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}
+.air td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.air td:first-child,.air th:first-child{text-align:left}
+.air td:not(:first-child),.air th:not(:first-child){text-align:right;white-space:nowrap}
+.fly{margin-top:2px}
+.fly th:not(:first-child),.fly td:not(:first-child){text-align:center;width:84px}
+.fly em{font-size:15px;color:var(--muted)}
+.fly .tm{color:var(--accent)}
+.flyk{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:18px auto 0;max-width:460px;text-align:left}
+
+/* faq */
+.qa-intro{max-width:34em;margin:0 auto 26px}
+.qa-intro h3{margin:0 0 6px;font-family:var(--body);font-weight:500;font-size:18px}
+.qa-intro p{margin:0}
+details.qa{max-width:34em;margin:0 auto;border-top:1px solid var(--line);text-align:left}
+details.qa:last-of-type{border-bottom:1px solid var(--line)}
+details.qa summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 2px;font-family:var(--body);font-size:18px;line-height:1.35}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"";flex:none;width:7px;height:7px;border-right:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:translateY(-3px) rotate(45deg);transition:transform .3s ease}
+details.qa[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+details.qa summary:focus-visible{outline:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.qa-a{padding:0 2px 16px;color:var(--ink)}
+.qa-a p{margin:0 0 8px;max-width:none}
+.cm{list-style:none;margin:6px 0 0;padding:0}
+.cm li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.cm li:last-child{border-bottom:0}
+.cm a{white-space:nowrap}
+
+/* form */
+form{max-width:460px;margin:10px auto 0;text-align:left}
+.f{margin:0 0 22px;border:0;padding:0}
+.f>label,.f legend{display:block;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;padding:0}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:17px;color:var(--ink);border-radius:0;-webkit-appearance:none}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chips label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--field);font-size:16.5px;transition:background .2s,color .2s,border-color .2s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hint{margin:-4px 0 10px;font-style:italic;font-size:15px;color:var(--muted)}
+.chips.multi label>span{gap:10px;padding-left:12px}
+.chips.multi label>span::before{content:"";flex:none;width:15px;height:15px;border:1px solid var(--ink);border-radius:2px;background:var(--bg) no-repeat center/11px 11px}
+.chips.multi input:checked+span::before{border-color:var(--bg);background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3' fill='none' stroke='%234F5130' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.chips input:focus-visible+span{outline:1px solid var(--accent);outline-offset:3px}
+.err{display:none;margin-top:6px;font-size:15px;font-style:italic;color:#8E2F1F}
+.f.bad .err{display:block}
+.send-err{text-align:center;margin-top:12px}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel]{border-color:#8E2F1F}
+.submit{display:block;margin:30px auto 0;min-width:200px;min-height:52px;padding:0 30px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;font-family:var(--head);font-size:16px;letter-spacing:.3em;text-transform:uppercase}
+.submit:hover{background:#3d3f24}
+.thanks{display:none;text-align:center;padding:10px 0 0}
+.thanks.show{display:block;animation:rise .8s ease forwards}
+.thanks .big{font-family:var(--head);font-size:26px;letter-spacing:.12em;margin:0 0 10px}
+.ghost{background:none;border:1px solid var(--ink);min-height:44px;padding:0 20px;cursor:pointer;font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-top:10px}
+.linkbtn{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font:inherit;color:inherit}
+
+footer{text-align:center;padding:30px 20px 46px;font-size:15px}
+footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
+
+/* menu entrance */
+.menu .item{opacity:0;transform:translateY(10px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* desktop */
+@media (min-width:960px){
+
+  .cover{display:none}
+  .has-cover.is-open .toggle{transform:none;color:var(--accent)}
+  .has-cover.is-open{border-top-color:var(--line)}
+  .has-cover .inner{padding-top:6px}
+  .bar{left:calc(var(--stagew,0px) + 2vw)}
+  .more button{font-size:24px;min-height:68px}
+      .stage{display:block;position:fixed;left:0;top:0;bottom:0;width:var(--stagew,48vw);z-index:3;pointer-events:none}
+  .stage figure{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0;transition:opacity .8s ease}
+  .stage figure.on{opacity:1}
+  .stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.2s cubic-bezier(.2,.6,.2,1)}
+  .stage figure.on img{transform:scale(1)}
+  .stage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,27,17,0) 50%,rgba(28,27,17,.55))}
+  .stage figcaption{position:absolute;left:0;right:0;bottom:64px;z-index:1;text-align:center;color:#F7F2E7}
+  .stage b{display:block;font-family:var(--head);font-weight:400;font-size:46px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;line-height:1.2}
+  .stage i{display:block;font-size:19px;margin-top:6px;opacity:.95}
+  .stage figure.on figcaption{animation:capin 1s ease .35s both}
+  @keyframes capin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vw;max-width:1320px;margin:0 auto;padding:0 4vw}
+  .hero{position:sticky;top:0;height:calc(100vh - 54px);justify-content:center;padding:0 0 40px}
+  .arch{width:280px;height:366px}
+  .arch img{width:420px;left:-70px;bottom:-34px}
+  .arch .date{top:52px;font-size:16px}
+  .names{font-size:38px;margin-top:58px}
+  nav{padding:12vh 0 40px}
+  .toggle{font-size:24px;min-height:68px}
+  .arch .lines path{stroke-width:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise,.wash,.menu .item{opacity:1;transform:none;filter:none}
+  .bar,.bar-cur,.sheet,.sheet li button{transition:none!important}
+  .map *{opacity:1!important;animation:none!important;stroke-dashoffset:0!important}
+  .ico .word{opacity:1}
+  .arch .lines path{stroke-dashoffset:0}
+  .fw{display:none}
+  .cover,.cover img,.cover figcaption,.has-cover .toggle,.stage figure,.stage img{transition:none!important}
+  .rainbow span{transform:none}
+  .ico path.sp{opacity:.8}
+  .ico path{stroke-dashoffset:0}
+  .spark{opacity:.5;transform:none}
+  .wash{-webkit-mask-image:none;mask-image:none}
+  .horizon{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar" id="bar">
+<button class="bar-mono" type="button" data-top aria-label="Naar het begin">J &amp; F</button>
+<span class="bar-cur" id="bar-cur"><span id="bar-name"></span></span>
+<button class="bar-btn" type="button" id="bar-btn" aria-expanded="false" aria-controls="sheet">Menu<i aria-hidden="true"></i></button>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<button class="sheet-x" type="button" id="sheet-x" aria-label="Sluiten"><i aria-hidden="true"></i></button>
+<button class="sheet-k" type="button" data-home>Jelle &amp; Frederick</button>
+<ul><li><button type="button" data-go="programma"><span lang="nl">Programma</span><span lang="en">Programme</span></button></li><li><button type="button" data-go="dresscode"><span lang="nl">Dresscode</span><span lang="en">Dress code</span></button></li><li><button type="button" data-go="reis"><span lang="nl">Reis</span><span lang="en">Travel</span></button></li><li><button type="button" data-go="verblijf"><span lang="nl">Verblijf</span><span lang="en">Stay</span></button></li><li><button type="button" data-go="vragen"><span lang="nl">Vragen</span><span lang="en">Questions</span></button></li><li><button type="button" data-go="rsvp">RSVP</button></li></ul>
+<div class="sheet-lang" role="group" aria-label="Taal / Language"><button type="button" data-set-lang="nl" aria-pressed="true">NL</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+</div>
+
+<div class="topbar">
+<div class="lang" role="group" aria-label="Taal / Language">
+<button type="button" data-set-lang="nl" aria-pressed="true">NL</button>
+<button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+</div>
+</div>
+
+<div class="grid">
+<header class="hero">
+<p class="kicker rise" style="animation-delay:.1s"><span lang="nl">Voor onze vrienden en familie</span><span lang="en">For our friends and family</span></p>
+<div class="arch">
+<svg class="lines" viewBox="0 0 214 280" aria-hidden="true">
+<path pathLength="1" d="M0.5 280 V107 A106.5 106.5 0 0 1 213.5 107 V280"/>
+<path pathLength="1" d="M5.5 280 V107 A101.5 101.5 0 0 1 208.5 107 V280"/>
+</svg>
+<svg class="sky" viewBox="0 0 214 280" aria-hidden="true">
+<defs><clipPath id="archclip"><path d="M6 280 V107 A101 101 0 0 1 208 107 V280 Z"/></clipPath></defs>
+<g clip-path="url(#archclip)">
+<g transform="translate(42 118)"><path class="spark s1" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(176 108)"><path class="spark s2" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(64 160)"><path class="spark s3" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(152 162)"><path class="spark s4" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(107 108)"><path class="spark s5" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(30 150)"><path class="spark s6" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g><g transform="translate(186 140)"><path class="spark s7" d="M0 -5 L1 -1 L5 0 L1 1 L0 5 L-1 1 L-5 0 L-1 -1Z"/></g>
+<g transform="translate(62 126)"><g class="fw f1"><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(0)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(30)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(60)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(90)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(120)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(150)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(180)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(210)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(240)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(270)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(300)"/><line x1="0" y1="-6" x2="0" y2="-15" transform="rotate(330)"/><circle cx="0" cy="-18" r=".8" transform="rotate(15)"/><circle cx="0" cy="-18" r=".8" transform="rotate(75)"/><circle cx="0" cy="-18" r=".8" transform="rotate(135)"/><circle cx="0" cy="-18" r=".8" transform="rotate(195)"/><circle cx="0" cy="-18" r=".8" transform="rotate(255)"/><circle cx="0" cy="-18" r=".8" transform="rotate(315)"/></g></g><g transform="translate(158 120)"><g class="fw f2"><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(0)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(30)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(60)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(90)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(120)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(150)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(180)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(210)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(240)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(270)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(300)"/><line x1="0" y1="-5" x2="0" y2="-13" transform="rotate(330)"/><circle cx="0" cy="-16" r=".8" transform="rotate(15)"/><circle cx="0" cy="-16" r=".8" transform="rotate(75)"/><circle cx="0" cy="-16" r=".8" transform="rotate(135)"/><circle cx="0" cy="-16" r=".8" transform="rotate(195)"/><circle cx="0" cy="-16" r=".8" transform="rotate(255)"/><circle cx="0" cy="-16" r=".8" transform="rotate(315)"/></g></g><g transform="translate(112 140)"><g class="fw f3"><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(0)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(30)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(60)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(90)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(120)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(150)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(180)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(210)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(240)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(270)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(300)"/><line x1="0" y1="-7" x2="0" y2="-17" transform="rotate(330)"/><circle cx="0" cy="-20" r=".8" transform="rotate(15)"/><circle cx="0" cy="-20" r=".8" transform="rotate(75)"/><circle cx="0" cy="-20" r=".8" transform="rotate(135)"/><circle cx="0" cy="-20" r=".8" transform="rotate(195)"/><circle cx="0" cy="-20" r=".8" transform="rotate(255)"/><circle cx="0" cy="-20" r=".8" transform="rotate(315)"/></g></g>
+</g>
+</svg>
+<p class="date rise" style="animation-delay:1.2s"><span lang="nl">25-28<br>juni 2027</span><span lang="en">25-28<br>June 2027</span></p>
+<img class="wash" src="assets/heuvel.png" alt="Aquarel van een Umbrisch heuveldorp met cipressen">
+</div>
+<h1 class="names rise" style="animation-delay:1.7s">Jelle &amp; Frederick</h1>
+<p class="place rise" style="animation-delay:1.9s"><span lang="nl">San Venanzo · Umbrië</span><span lang="en">San Venanzo · Umbria</span></p>
+<span class="horizon" aria-hidden="true"></span>
+</header>
+
+<div class="stage" aria-hidden="true"><figure data-for="programma"><img src="assets/luchtfoto.jpg" alt="" style="object-position:42% 55%"><figcaption><b><span lang="nl">Programma</span><span lang="en">Programme</span></b><i><span lang="nl">25 – 28 juni 2027</span><span lang="en">25 – 28 June 2027</span></i></figcaption></figure><figure data-for="dresscode"><img src="assets/smoking.jpg" alt="" style="object-position:50% 40%"><figcaption><b><span lang="nl">Dresscode</span><span lang="en">Dress code</span></b><i><span lang="nl">Cocktail &amp; black tie</span><span lang="en">Cocktail &amp; black tie</span></i></figcaption></figure><figure data-for="reis"><img src="assets/heuvels.jpg" alt="" style="object-position:55% 65%"><figcaption><b><span lang="nl">Reis</span><span lang="en">Travel</span></b><i><span lang="nl">Onderweg naar San Venanzo</span><span lang="en">On the way to San Venanzo</span></i></figcaption></figure><figure data-for="verblijf"><img src="assets/binnenplaats.jpg" alt="" style="object-position:40% 60%"><figcaption><b><span lang="nl">Verblijf</span><span lang="en">Stay</span></b><i><span lang="nl">Slapen op Santa Maria</span><span lang="en">Staying at Santa Maria</span></i></figcaption></figure><figure data-for="vragen"><img src="assets/zwembad.jpg" alt="" style="object-position:50% 72%"><figcaption><b><span lang="nl">Vragen</span><span lang="en">Questions</span></b><i><span lang="nl">Alles wat je nog zou willen weten</span><span lang="en">Everything else you might want to know</span></i></figcaption></figure></div>
+<nav aria-label="Menu">
+<ul class="menu">
+
+<li style="animation-delay:2.1s" class="item has-cover cv-p">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-programma" id="programma"><span lang="nl">Programma</span><span lang="en">Programme</span><span class="mark" aria-hidden="true"></span></button>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/luchtfoto.jpg" alt="" style="object-position:42% 55%"><figcaption><span lang="nl">25 – 28 juni 2027</span><span lang="en">25 – 28 June 2027</span></figcaption></figure></div></div>
+<div class="panel" id="p-programma" role="region" aria-labelledby="programma"><div><div class="inner">
+<p class="lead" lang="nl">Hieronder vind je wat er op het programma staat, zoals we het voorlopig gepland hebben. Zoals je zal zien, is er veel vrije tijd en ruimte om te zwemmen, lezen of de omgeving te ontdekken. Vanzelfsprekend zijn de tijden onder voorbehoud. Zodra het programma definitief is, laten we het je weten.</p>
+<p class="lead" lang="en">Below is the programme, as we have planned it for now. As you will see, there is plenty of free time to swim, read or explore the area. Naturally, all times are subject to change. We will let you know once the programme is final.</p>
+
+<div class="day">
+<svg class="ico spritz" viewBox="0 0 48 72" aria-hidden="true">
+<path pathLength="1" d="M9 21 H39 C39 32 34 39.5 25.6 43.5 H22.4 C14 39.5 9 32 9 21 Z"/>
+<path pathLength="1" d="M10.3 27.5 C17 29 31 26 37.7 27.5"/>
+<path pathLength="1" d="M24 43.5 V46.5 M24 61.5 V65.5 M15.5 67.5 C20 66 28 66 32.5 67.5"/>
+<path pathLength="1" d="M13 11.5 A6.5 6.5 0 1 1 12.99 11.5 Z M13 13.4 A4.6 4.6 0 1 1 12.99 13.4 Z"/>
+<path pathLength="1" d="M13 13.4 V22.6 M9 15.7 L17 20.3 M9 20.3 L17 15.7"/>
+<path pathLength="1" d="M20.5 16 C20 11 23.5 8.5 27.5 8.5 C27.5 12.5 24.5 16 20.5 16 Z M20.5 16 L26 10"/>
+<path pathLength="1" d="M28 37 L34 9 L39.5 6"/>
+<defs><path id="spritz-arc" d="M-6 70 Q20 53 56 56"/></defs><g class="word"><text class="w1"><textPath href="#spritz-arc" startOffset="50%" text-anchor="middle">SPRITZ</textPath></text><text class="w2"><textPath href="#spritz-arc" startOffset="50%" text-anchor="middle">SPRITZ</textPath></text></g>
+</svg>
+<h3><span lang="nl">Vrijdag 25 juni</span><span lang="en">Friday 25 June</span></h3>
+<div class="row"><span class="t wrap"><span lang="nl">In de loop van de middag</span><span lang="en">In the course of the afternoon</span></span><span class="e"><span lang="nl">Inchecken<span class="d">Kom rustig aan, check in en neem alvast een duik. Avondeten is op eigen gelegenheid deze dag.</span></span><span lang="en">Check-in<span class="d">Take your time, find your room and have a swim. You're free to arrange your own dinner today.</span></span></span></div>
+<div class="row"><span class="t">20:30</span><span class="e"><span lang="nl">Welkomstborrel<span class="d">Spritz, kaas, snacks en heel mooi uitzicht, zolang het nog licht is.</span></span><span lang="en">Welcome drinks<span class="d">Spritz, cheese, snacks and a beautiful view, while it is still light.</span></span></span></div>
+<p class="dress"><span lang="nl">Dresscode: feestelijk, cocktail</span><span lang="en">Dress code: festive, cocktail</span></p>
+</div>
+<div class="sep"></div>
+
+<div class="day sat">
+<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+<path pathLength="1" d="M22.6 21.6 C18 16.5 11 14 7.6 15.6 C5.2 17 5.2 31 7.6 32.4 C11 34 18 31.5 22.6 26.4"/>
+<path pathLength="1" d="M25.4 21.6 C30 16.5 37 14 40.4 15.6 C42.8 17 42.8 31 40.4 32.4 C37 34 30 31.5 25.4 26.4"/>
+<path pathLength="1" d="M22.4 20.8 C23.5 20 24.5 20 25.6 20.8 V27.2 C24.5 28 23.5 28 22.4 27.2 Z"/>
+<path pathLength="1" d="M10.5 20.2 C14 21.2 17 22.2 20 23 M10.5 27.8 C14 26.8 17 25.8 20 25"/>
+<path pathLength="1" d="M37.5 20.2 C34 21.2 31 22.2 28 23 M37.5 27.8 C34 26.8 31 25.8 28 25"/>
+<path pathLength="1" d="M38.5 5.5 L39.2 7.8 L41.5 8.5 L39.2 9.2 L38.5 11.5 L37.8 9.2 L35.5 8.5 L37.8 7.8 Z"/>
+</svg>
+<h3><span lang="nl">Zaterdag 26 juni</span><span lang="en">Saturday 26 June</span></h3>
+<div class="row"><span class="t"><span lang="nl">Ochtend</span><span lang="en">Morning</span></span><span class="e"><span lang="nl">Workshops<span class="d">Voor wie wil: hardlopen, yoga, wijnproeven en mogelijk meer!</span></span><span lang="en">Workshops<span class="d">For whoever likes: running, yoga, wine tasting and perhaps more!</span></span></span></div>
+<div class="row"><span class="t"><span lang="nl">Middag</span><span lang="en">Afternoon</span></span><span class="e"><span lang="nl">Vrij<span class="d">Zwemmen, lezen, of een uitstapje naar Todi of Orvieto.</span></span><span lang="en">Free<span class="d">Swim, read, or take a trip to Todi or Orvieto.</span></span></span></div>
+<div class="row"><span class="t">17:00</span><span class="e"><span lang="nl">Ceremonie</span><span lang="en">Ceremony</span></span></div>
+<div class="row"><span class="t">18:30</span><span class="e">Champagne</span></div>
+<div class="row"><span class="t">20:00</span><span class="e"><span lang="nl">Diner</span><span lang="en">Dinner</span></span></div>
+<div class="row"><span class="t">23:00</span><span class="e"><span lang="nl">Feest<span class="d">Zonder eindtijd!</span></span><span lang="en">Party<span class="d">No closing time!</span></span></span></div>
+<p class="dress"><span lang="nl">Dresscode: black tie</span><span lang="en">Dress code: black tie</span></p>
+</div>
+<div class="sep"></div>
+
+<div class="day sun">
+<svg class="ico pool" viewBox="0 0 48 48" aria-hidden="true">
+<defs><linearGradient id="rbg" gradientUnits="userSpaceOnUse" x1="6" y1="8" x2="42" y2="42"><stop offset="0.00" stop-color="#B9473F"/><stop offset="0.20" stop-color="#C8742A"/><stop offset="0.40" stop-color="#B88A1B"/><stop offset="0.60" stop-color="#5F8E4A"/><stop offset="0.80" stop-color="#3B76A0"/><stop offset="1.00" stop-color="#76579A"/></linearGradient></defs>
+<path pathLength="1" d="M17 34 V11 C17 7 23 7 23 11"/>
+<path pathLength="1" d="M29 34 V11 C29 7 35 7 35 11"/>
+<path pathLength="1" d="M17 17 H29 M17 24 H29"/>
+<path pathLength="1" d="M5 33 C9 30.5 13 30.5 17 33 C21 35.5 25 35.5 29 33 C33 30.5 37 30.5 43 33"/>
+<path pathLength="1" d="M8 40 C11.5 38 15 38 18.5 40 C22 42 26 42 29.5 40 C33 38 36.5 38 40 40"/>
+</svg>
+<h3><span lang="nl"><span style="color:#B9473F">Z</span><span style="color:#C8742A">o</span><span style="color:#B88A1B">n</span><span style="color:#5F8E4A">d</span><span style="color:#3B76A0">a</span><span style="color:#76579A">g</span> <span style="color:#B9473F">2</span><span style="color:#C8742A">7</span> <span style="color:#B88A1B">j</span><span style="color:#5F8E4A">u</span><span style="color:#3B76A0">n</span><span style="color:#76579A">i</span></span><span lang="en"><span style="color:#B9473F">S</span><span style="color:#C8742A">u</span><span style="color:#B88A1B">n</span><span style="color:#5F8E4A">d</span><span style="color:#3B76A0">a</span><span style="color:#76579A">y</span> <span style="color:#B9473F">2</span><span style="color:#C8742A">7</span> <span style="color:#B88A1B">J</span><span style="color:#5F8E4A">u</span><span style="color:#3B76A0">n</span><span style="color:#76579A">e</span></span></h3>
+<div class="rainbow" aria-hidden="true"><span style="background:#B9473F"></span><span style="background:#C8742A"></span><span style="background:#B88A1B"></span><span style="background:#5F8E4A"></span><span style="background:#3B76A0"></span><span style="background:#76579A"></span></div>
+<div class="row"><span class="t">11:00</span><span class="e"><span lang="nl">Laat ontbijt<span class="d">Daarna een vrije ochtend.</span></span><span lang="en">Late breakfast<span class="d">Followed by a free morning.</span></span></span></div>
+<div class="row"><span class="t">16:00</span><span class="e"><span lang="nl">Poolparty met pizza<span class="d">En een drankje om het af te leren.</span></span><span lang="en">Pool party with pizza<span class="d">And a last drink to wind down.</span></span></span></div>
+</div>
+<div class="sep"></div>
+
+<div class="day">
+<h3><span lang="nl">Maandag 28 juni</span><span lang="en">Monday 28 June</span></h3>
+<div class="row"><span class="t"><span lang="nl">Ochtend</span><span lang="en">Morning</span></span><span class="e"><span lang="nl">Uitchecken en vertrek</span><span lang="en">Check-out and departure</span></span></div>
+</div>
+
+
+</div></div></div>
+</li>
+
+<li style="animation-delay:2.2s" class="item has-cover cv-p">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-dresscode" id="dresscode"><span lang="nl">Dresscode</span><span lang="en">Dress code</span><span class="mark" aria-hidden="true"></span></button>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/smoking.jpg" alt="" style="object-position:50% 40%"><figcaption><span lang="nl">Cocktail &amp; black tie</span><span lang="en">Cocktail &amp; black tie</span></figcaption></figure></div></div>
+<div class="panel" id="p-dresscode" role="region" aria-labelledby="dresscode"><div><div class="inner">
+<div class="dc"><div><span class="dd"><span lang="nl">Vrijdag 25 juni</span><span lang="en">Friday 25 June</span></span><span class="dv">Cocktail</span></div><div><span class="dd"><span lang="nl">Zaterdag 26 juni</span><span lang="en">Saturday 26 June</span></span><span class="dv">Black tie</span></div></div>
+<p lang="nl">Het is een feestelijk weekend, dus alles mag. Op vrijdag is de dresscode 'cocktail', op zaterdag black tie. Dat betekent dat we het leuk zouden vinden als de mannen op zaterdag in smoking komen en de vrouwen in het lang. Het is ook zomer, dus wees ondanks deze dresscode niet bang om kleur te dragen. Op zaterdag reserveren wij de kleur wit graag voor onszelf.</p>
+<p lang="en">It's a festive weekend, so anything goes. On Friday the dress code is cocktail, on Saturday black tie: we'd love the men to wear a tuxedo and the women a long dress. It's summer too, so don't be afraid of colour. On Saturday we'd like to keep white for ourselves.</p>
+
+
+</div></div></div>
+</li>
+
+<li style="animation-delay:2.3s" class="item has-cover cv-v">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-reis" id="reis"><span lang="nl">Reis</span><span lang="en">Travel</span><span class="mark" aria-hidden="true"></span></button>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/heuvels.jpg" alt="" style="object-position:55% 65%"><figcaption><span lang="nl">Onderweg naar San Venanzo</span><span lang="en">On the way to San Venanzo</span></figcaption></figure></div></div>
+<div class="panel" id="p-reis" role="region" aria-labelledby="reis"><div><div class="inner">
+<p lang="nl">San Venanzo ligt in het groene hart van Umbrië, tussen Perugia en Orvieto. Met een huurauto ben je het vrijst: het landgoed ligt buiten het dorp, en het openbaar vervoer is een beetje ingewikkeld.</p>
+<p lang="en">San Venanzo lies in the green heart of Umbria, between Perugia and Orvieto. A rental car gives you the most freedom: the estate is outside the village, and public transport is a bit complicated.</p>
+<h3 class="h3"><span lang="nl">Vliegen</span><span lang="en">Flying</span></h3>
+<p lang="nl">Perugia ligt het dichtst bij, maar heeft weinig vluchten. Rome en Florence hebben de meeste keus.</p>
+<p lang="en">Perugia is closest, but has few flights. Rome and Florence offer the most choice.</p>
+<table class="air">
+<thead><tr><th><span lang="nl">Vliegveld</span><span lang="en">Airport</span></th><th><span lang="nl">Afstand</span><span lang="en">Distance</span></th><th><span lang="nl">Rijtijd</span><span lang="en">Drive</span></th></tr></thead>
+<tbody>
+<tr><td>Perugia (PEG)</td><td>31 km</td><td><span lang="nl">45 min</span><span lang="en">45 min</span></td></tr>
+<tr><td>Rome Fiumicino (FCO)</td><td>120 km</td><td><span lang="nl">± 2 uur</span><span lang="en">± 2 hrs</span></td></tr>
+<tr><td>Rome Ciampino (CIA)</td><td>122 km</td><td><span lang="nl">± 2 uur</span><span lang="en">± 2 hrs</span></td></tr>
+<tr><td>Florence (FLR)</td><td>135 km</td><td><span lang="nl">± 2 uur</span><span lang="en">± 2 hrs</span></td></tr>
+<tr><td>Pisa (PSA)</td><td>177 km</td><td><span lang="nl">2,5 – 3 uur</span><span lang="en">2.5 – 3 hrs</span></td></tr>
+</tbody></table>
+<p class="small"><span lang="nl">Afstand hemelsbreed, rijtijd naar de locatie bij benadering.</span><span lang="en">Distance as the crow flies; driving times are approximate.</span></p>
+<h3 class="h3"><span lang="nl">Rechtstreekse vluchten</span><span lang="en">Direct flights</span></h3>
+<p lang="nl">Op basis van het huidige vluchtschema hebben we hieronder een overzichtje gemaakt van de meest logische vluchten op de data rondom het huwelijk. Check natuurlijk graag zelf of deze opties (nog) juist zijn, om een reis samen te stellen die bij je past.</p>
+<p lang="en">Based on the current flight schedules, we have put together an overview of the most convenient flights around the wedding dates. Do check for yourself whether these options are (still) correct, so you can plan a trip that suits you.</p>
+<p class="flyk"><span lang="nl">Heen · Nederland → Italië</span><span lang="en">Out · Netherlands → Italy</span></p>
+<table class="air fly">
+<thead><tr><th></th><th><span lang="nl">do 24</span><span lang="en">Thu 24</span></th><th><span lang="nl">vr 25</span><span lang="en">Fri 25</span></th></tr></thead>
+<tbody>
+<tr><td>Amsterdam → Rome</td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td></tr>
+<tr><td>Amsterdam → Florence</td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td></tr>
+<tr><td>Rotterdam → Rome</td><td>–</td><td><span class="tm">12:15</span></td></tr>
+<tr><td>Rotterdam → Perugia</td><td><span class="tm">06:55</span></td><td>–</td></tr>
+</tbody></table>
+<p class="flyk"><span lang="nl">Terug · Italië → Nederland</span><span lang="en">Back · Italy → Netherlands</span></p>
+<table class="air fly">
+<thead><tr><th></th><th><span lang="nl">ma 28</span><span lang="en">Mon 28</span></th><th><span lang="nl">di 29</span><span lang="en">Tue 29</span></th></tr></thead>
+<tbody>
+<tr><td>Rome → Amsterdam</td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td></tr>
+<tr><td>Florence → Amsterdam</td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td><td><em><span lang="nl">hele dag</span><span lang="en">all day</span></em></td></tr>
+<tr><td>Rome → Rotterdam</td><td>–</td><td><span class="tm">09:50</span></td></tr>
+<tr><td>Perugia → Rotterdam</td><td>–</td><td><span class="tm">20:45</span></td></tr>
+</tbody></table>
+<p class="small"><span lang="nl">– geen rechtstreekse vlucht</span><span lang="en">– no direct flight</span></p>
+<h3 class="h3"><span lang="nl">Met de trein</span><span lang="en">By train</span></h3>
+<p lang="nl">Orvieto ligt aan de lijn Rome–Florence: ongeveer een uur vanaf Rome, twee uur vanaf Florence. Vanaf het station is het nog ca. 45 minuten rijden; je hebt dan een taxi of een lift nodig. Laat het ons te zijner tijd weten als je dit overweegt, dan kunnen wij mogelijk helpen bij het organiseren van een lift of taxi.</p>
+<p lang="en">Orvieto is on the Rome–Florence line: about an hour from Rome, two hours from Florence. From the station it is about a 45-minute drive, so you will need a taxi or a lift. Let us know if you are considering this, and we may be able to help arrange one.</p>
+<h3 class="h3"><span lang="nl">Met de auto vanuit Nederland</span><span lang="en">Driving from the Netherlands</span></h3>
+<p lang="nl">Ongeveer 1.500 km; te doen in twee dagen, met een overnachting onderweg.</p>
+<p lang="en">About 1,500 km; doable in two days, with a night on the way.</p>
+<h3 class="h3">Carpooling</h3>
+<p lang="nl">Denk je beschikking te hebben over een auto en plek over te hebben, of zoek je juist een lift? Geef het aan in het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>. Wij brengen bestuurders en meerijders met elkaar in contact, zodat je samen kunt reizen en de kosten kunt delen als dat makkelijk is.</p>
+<p lang="en">Will you have a car with seats to spare, or are you looking for a lift? Say so in the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>. We will put drivers and passengers in touch, so you can travel together and share costs if that suits you.</p>
+<h3 class="h3"><span lang="nl">Adres</span><span lang="en">Address</span></h3>
+<p>Agriturismo Santa Maria<br>Vocabolo Cerreto Alto 57<br>05010 San Venanzo (TR)</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Agriturismo%20Santa%20Maria%2C%20Vocabolo%20Cerreto%20Alto%2057%2C%2005010%20San%20Venanzo" target="_blank" rel="noopener"><span lang="nl">Open in Google Maps</span><span lang="en">Open in Google Maps</span></a></p>
+
+
+
+<figure class="mapfig"><svg class="map" id="map" viewBox="0 0 420 450" role="img" aria-label="Kaart van Midden-Italië met Santa Maria, Orvieto, Perugia, Florence, Pisa en Rome">
+<defs><clipPath id="mapclip"><rect x="0" y="0" width="420" height="450" rx="4"/></clipPath></defs>
+<g clip-path="url(#mapclip)">
+<rect class="land" x="0" y="0" width="420" height="450"/>
+<path class="sea" d="M5.9 -6.0 C6.8 4.0 10.0 39.7 11.7 54.0 C13.4 68.3 12.4 70.0 16.1 80.0 C19.7 90.0 28.3 104.0 33.6 114.0 C39.0 124.0 45.8 129.0 48.3 140.0 C50.7 151.0 48.5 169.3 48.3 180.0 C48.0 190.7 42.7 200.7 46.8 204.0 C51.0 207.3 65.8 198.3 73.1 200.0 C80.4 201.7 83.9 207.3 90.7 214.0 C97.5 220.7 108.0 231.3 114.1 240.0 C120.2 248.7 123.4 258.3 127.3 266.0 C131.2 273.7 134.1 280.0 137.5 286.0 C140.9 292.0 137.7 296.3 147.7 302.0 C157.7 307.7 185.0 312.7 197.5 320.0 C209.9 327.3 216.2 337.3 222.3 346.0 C228.4 354.7 227.7 364.0 234.0 372.0 C240.4 380.0 252.3 387.0 260.4 394.0 C268.4 401.0 276.5 407.0 282.3 414.0 C288.2 421.0 290.6 430.0 295.5 436.0 C300.3 442.0 308.9 447.7 311.6 450.0 L0 450 L0 0 Z"/>
+<path class="wv" d="M11.7 140.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/><path class="wv" d="M51.2 266.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/><path class="wv" d="M153.6 360.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/><path class="wv" d="M-21.9 40.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/><path class="wv" d="M80.4 320.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/><path class="wv" d="M212.1 410.0 c3 -2.4 6 -2.4 9 0 c3 2.4 6 2.4 9 0"/>
+<path class="ln dr" pathLength="1" d="M5.9 -6.0 C6.8 4.0 10.0 39.7 11.7 54.0 C13.4 68.3 12.4 70.0 16.1 80.0 C19.7 90.0 28.3 104.0 33.6 114.0 C39.0 124.0 45.8 129.0 48.3 140.0 C50.7 151.0 48.5 169.3 48.3 180.0 C48.0 190.7 42.7 200.7 46.8 204.0 C51.0 207.3 65.8 198.3 73.1 200.0 C80.4 201.7 83.9 207.3 90.7 214.0 C97.5 220.7 108.0 231.3 114.1 240.0 C120.2 248.7 123.4 258.3 127.3 266.0 C131.2 273.7 134.1 280.0 137.5 286.0 C140.9 292.0 137.7 296.3 147.7 302.0 C157.7 307.7 185.0 312.7 197.5 320.0 C209.9 327.3 216.2 337.3 222.3 346.0 C228.4 354.7 227.7 364.0 234.0 372.0 C240.4 380.0 252.3 387.0 260.4 394.0 C268.4 401.0 276.5 407.0 282.3 414.0 C288.2 421.0 290.6 430.0 295.5 436.0 C300.3 442.0 308.9 447.7 311.6 450.0"/>
+<ellipse class="ln" cx="7.3" cy="234.0" rx="12" ry="4.6" transform="rotate(-12 7.3 234.0)"/>
+<text class="lb it sl" x="8" y="252.0" text-anchor="start">Elba</text>
+
+
+<g class="regions"><path class="rg" d="M256.0 234.0 C255.5 231.7 253.5 227.3 253.0 220.0 C252.6 212.7 253.0 200.0 253.0 190.0 C253.0 180.0 250.9 170.0 253.0 160.0 C255.2 150.0 263.3 140.7 266.2 130.0 C269.1 119.3 266.2 106.7 270.6 96.0 C275.0 85.3 282.8 68.7 292.5 66.0 C302.3 63.3 318.1 73.3 329.1 80.0 C340.1 86.7 349.8 99.3 358.4 106.0 C366.9 112.7 373.0 112.7 380.3 120.0 C387.6 127.3 394.9 140.0 402.2 150.0 C409.6 160.0 420.5 175.0 424.2 180.0"/><path class="rg" d="M256.0 234.0 C256.5 238.3 255.7 253.3 258.9 260.0 C262.1 266.7 268.2 269.7 275.0 274.0 C281.8 278.3 292.1 281.7 299.9 286.0 C307.7 290.3 314.5 296.0 321.8 300.0 C329.1 304.0 335.2 309.0 343.7 310.0 C352.3 311.0 363.2 308.7 373.0 306.0 C382.7 303.3 393.7 298.3 402.2 294.0 C410.8 289.7 420.5 282.3 424.2 280.0"/><path class="rg" d="M256.0 234.0 C253.5 233.3 246.5 229.0 241.3 230.0 C236.2 231.0 230.9 234.0 225.3 240.0 C219.6 246.0 212.3 257.7 207.7 266.0 C203.1 274.3 201.6 282.3 197.5 290.0 C193.3 297.7 185.3 308.3 182.8 312.0"/><path class="rg" d="M292.5 66.0 C292.1 61.7 287.7 52.0 289.6 40.0 C291.6 28.0 301.8 1.7 304.2 -6.0"/><text class="rl" x="114.1" y="100.0" text-anchor="middle">Toscana</text><text class="rl" x="365.7" y="146.0" text-anchor="middle">Umbria</text><text class="rl" x="266.2" y="350.0" text-anchor="middle">Lazio</text></g>
+<path class="rv dr" pathLength="1" d="M273.5 32.0 C275.2 39.3 279.6 65.0 283.8 76.0 C287.9 87.0 293.8 89.3 298.4 98.0 C303.0 106.7 306.7 115.7 311.6 128.0 C316.4 140.3 325.5 161.0 327.6 172.0 C329.8 183.0 326.2 184.3 324.7 194.0 C323.3 203.7 322.8 221.3 318.9 230.0 C315.0 238.7 305.2 241.3 301.3 246.0 C297.4 250.7 292.3 249.3 295.5 258.0 C298.6 266.7 313.5 282.7 320.3 298.0 C327.2 313.3 334.2 333.0 336.4 350.0 C338.6 367.0 336.9 388.0 333.5 400.0 C330.1 412.0 322.0 415.0 315.9 422.0 C309.9 429.0 300.1 438.7 296.9 442.0"/>
+<path class="rd" d="M153.6 36.0 C160.9 41.7 182.8 59.7 197.5 70.0 C212.1 80.3 232.1 84.7 241.3 98.0 C250.6 111.3 250.6 135.3 253.0 150.0 C255.5 164.7 253.5 174.3 256.0 186.0 C258.4 197.7 263.8 210.0 267.7 220.0 C271.6 230.0 273.3 236.0 279.4 246.0 C285.5 256.0 297.4 271.3 304.2 280.0 C311.1 288.7 314.5 286.3 320.3 298.0 C326.2 309.7 335.4 333.0 339.3 350.0 C343.2 367.0 343.0 391.7 343.7 400.0"/>
+<path class="lc" d="M279.4 246.0 C280.8 244.0 285.5 237.7 288.2 234.0 C290.8 230.3 293.1 226.9 295.5 224.0 C297.9 221.1 301.3 217.7 302.5 216.4"/>
+<g class="deco"><path class="hl" d="M150 180 C159.36 171 168.72 169 177.04 176 C184.32 168 193.68 170 202 180"/><path class="hl" d="M186 200 C193.2 191 200.4 189 206.8 196 C212.4 188 219.6 190 226 200"/><path class="hl" d="M185 262 C193.28 253 201.56 251 208.92000000000002 258 C215.36 250 223.64 252 231 262"/><path class="hl" d="M355 300 C362.2 291 369.4 289 375.8 296 C381.4 288 388.6 290 395 300"/><path class="cy" d="M166 176 C163.14 171.45 163.712 166.25 166 163 C168.288 166.25 168.86 171.45 166 176 Z M166 176 V178"/><path class="cy" d="M173 178 C169.48 172.4 170.184 166.0 173 162 C175.816 166.0 176.52 172.4 173 178 Z M173 178 V180"/><path class="cy" d="M180 176 C177.36 171.8 177.888 167.0 180 164 C182.112 167.0 182.64 171.8 180 176 Z M180 176 V178"/><path class="cy" d="M222 150 C219.36 145.8 219.888 141.0 222 138 C224.112 141.0 224.64 145.8 222 150 Z M222 150 V152"/><path class="cy" d="M228 152 C224.7 146.75 225.36 140.75 228 137 C230.64 140.75 231.3 146.75 228 152 Z M228 152 V154"/><path class="cy" d="M203 258 C200.36 253.8 200.888 249.0 203 246 C205.112 249.0 205.64 253.8 203 258 Z M203 258 V260"/><path class="cy" d="M209 260 C205.7 254.75 206.36 248.75 209 245 C211.64 248.75 212.3 254.75 209 260 Z M209 260 V262"/><path class="cy" d="M280.4878909896891 224.40000000000015 C278.0678909896891 220.55000000000015 278.5518909896891 216.15000000000015 280.4878909896891 213.40000000000015 C282.4238909896891 216.15000000000015 282.9078909896891 220.55000000000015 280.4878909896891 224.40000000000015 Z M280.4878909896891 224.40000000000015 V226.40000000000015"/><path class="cy" d="M287.4878909896891 225.40000000000015 C284.4078909896891 220.50000000000014 285.0238909896891 214.90000000000015 287.4878909896891 211.40000000000015 C289.9518909896891 214.90000000000015 290.5678909896891 220.50000000000014 287.4878909896891 225.40000000000015 Z M287.4878909896891 225.40000000000015 V227.40000000000015"/></g>
+<g class="pts"><circle class="dt" cx="153.6" cy="36.0" r="2.2"/><text class="lb" x="147.6" y="53.0" text-anchor="end">Florence</text><g class="pl" transform="translate(147.0 28.0) rotate(-35) scale(.62)"><path d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><g class="pl" transform="translate(28.1 53.2) rotate(-35) scale(.62)"><path d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><text class="lb" x="37.1" y="57.2" text-anchor="start">Pisa</text><circle class="dt" cx="165.3" cy="126.0" r="1.8"/><text class="lb sm" x="158.3" y="130.0" text-anchor="end">Siena</text><circle class="dt" cx="320.2" cy="167.6" r="2.2"/><text class="lb" x="326.2" y="161.6" text-anchor="start">Perugia</text><g class="pl" transform="translate(338.3 170.8) rotate(-35) scale(.62)"><path d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><circle class="dt" cx="322.8" cy="233.8" r="1.8"/><text class="lb sm" x="329.8" y="237.8" text-anchor="start">Todi</text><circle class="dt" cx="279.5" cy="246.4" r="2.2"/><text class="lb" x="271.5" y="243.4" text-anchor="end">Orvieto</text><text class="lb xs" x="271.5" y="255.4" text-anchor="end">station</text><circle class="dt" cx="335.8" cy="409.6" r="2.2"/><text class="lb" x="343.8" y="413.6" text-anchor="start">Rome</text><g class="pl" transform="translate(298.2 430.0) rotate(-35) scale(.62)"><path d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><g class="pl" transform="translate(350.2 430.2) rotate(-35) scale(.62)"><path d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><text class="lb it rvl" x="340.0" y="330.0" text-anchor="start">Tevere</text><text class="lb sea sl" x="84.8" y="346.0" text-anchor="middle">Mar Tirreno</text><text class="lb xs a1l" x="262.0" y="106.0">A1</text></g>
+<a class="sm" href="https://www.google.com/maps/search/?api=1&amp;query=Agriturismo%20Santa%20Maria%2C%20Vocabolo%20Cerreto%20Alto%2057%2C%2005010%20San%20Venanzo" target="_blank" rel="noopener"><circle class="ring" cx="302.5" cy="216.4" r="12"/><path class="st" d="M302.5 209.4 L304.3 214.6 L309.5 216.4 L304.3 218.2 L302.5 223.4 L300.7 218.2 L295.5 216.4 L300.7 214.6 Z"/><text class="lb big" x="317.5" y="210.4">Santa Maria</text><text class="lb it" x="317.5" y="225.4">San Venanzo</text></a>
+<g class="lg" transform="translate(24 372)"><g transform="translate(6 0) scale(.62) rotate(-35)"><path class="plf" d="M0 -9 C1.2 -9 1.4 -7 1.4 -5 V-2 L9 3 V5 L1.4 2.6 V6.5 L4 8.6 V10 L0 9 L-4 10 V8.6 L-1.4 6.5 V2.6 L-9 5 V3 L-1.4 -2 V-5 C-1.4 -7 -1.2 -9 0 -9 Z"/></g><text class="lb xs sl" x="20" y="4"><tspan lang="nl">vliegveld</tspan><tspan lang="en">airport</tspan></text><path class="rd" d="M-2 22 H14"/><text class="lb xs sl" x="20" y="26"><tspan lang="nl">snelweg en spoor</tspan><tspan lang="en">motorway and rail</tspan></text></g>
+<g class="na" transform="translate(206 404)"><path d="M0 -14 L4 4 L0 1 L-4 4 Z"/><text class="lb xs sl" x="0" y="18" text-anchor="middle">N</text></g>
+</g>
+<g class="inset"><rect class="ibox" x="303" y="4" width="109.5" height="126.4" rx="3"/><path class="it-fr" d="M333.2 55.1 L334.4 59.9 L333.2 65.6 L331.6 71.9 L328.5 69.8 L326.9 64.6 L327.7 59.3 L332.4 55.1 Z"/><path class="it-land" d="M318.5 47.0 L322.3 45.9 L324.2 44.1 L326.6 41.2 L329.5 40.2 L332.6 41.3 L336.5 43.6 L339.2 45.2 L340.3 49.4 L341.9 52.5 L342.0 55.7 L345.5 57.8 L347.1 61.4 L351.9 64.6 L354.5 66.7 L358.3 71.4 L361.7 73.5 L365.7 73.8 L368.7 76.7 L370.6 78.2 L371.8 80.1 L374.9 79.8 L376.5 83.0 L379.2 86.1 L382.7 87.2 L383.3 90.8 L385.2 96.1 L383.9 100.3 L381.8 105.0 L382.7 108.5 L385.1 108.5 L387.8 105.0 L389.2 102.9 L389.0 99.2 L393.4 97.1 L392.9 92.9 L390.5 90.3 L389.4 88.8 L389.7 85.6 L394.0 81.9 L398.3 83.5 L400.3 86.1 L403.2 88.8 L404.2 85.1 L402.6 82.4 L399.9 79.8 L394.4 76.1 L389.4 74.0 L385.1 71.4 L383.9 69.8 L386.1 66.7 L382.3 66.5 L377.3 65.1 L372.6 62.0 L369.1 58.3 L367.5 53.0 L365.3 48.6 L358.1 44.1 L355.8 39.9 L356.6 35.7 L355.8 31.5 L356.6 29.4 L361.7 27.8 L367.1 26.8 L366.3 22.6 L366.7 18.9 L361.3 17.3 L355.8 16.3 L354.6 12.6 L348.8 14.2 L341.4 15.2 L338.3 18.9 L332.4 21.5 L330.1 25.2 L327.7 22.6 L325.8 18.9 L323.0 22.6 L320.7 24.2 L314.9 25.2 L315.2 27.8 L311.7 32.0 L314.1 35.7 L313.7 40.4 L319.5 43.6 Z M381.9 104.8 L379.2 109.2 L377.7 112.9 L379.2 117.6 L377.7 121.3 L375.3 121.5 L372.6 119.7 L368.3 117.1 L363.6 115.0 L358.5 112.4 L357.0 109.2 L358.9 106.6 L362.1 105.5 L364.4 106.6 L369.1 107.3 L374.5 107.1 L378.8 105.0 Z M331.6 73.5 L334.9 76.1 L336.3 80.9 L335.5 86.6 L335.1 92.4 L334.4 95.6 L330.1 96.6 L328.5 98.4 L325.4 96.6 L325.8 91.4 L326.2 87.2 L323.8 80.9 L324.2 76.7 L328.5 75.6 Z"/><rect class="zoom" x="339.4" y="45.2" width="22.4" height="23.6"/><circle class="it-dot" cx="355.6" cy="56.5" r="1.6"/><text class="lb xs it-l" x="308.0" y="124.4"><tspan lang="nl">Italië</tspan><tspan lang="en">Italy</tspan></text></g>
+<rect class="frame" x=".5" y=".5" width="419" height="449" rx="4"/>
+</svg><figcaption><span lang="nl">Tik op Santa Maria voor de route.</span><span lang="en">Tap Santa Maria for directions.</span></figcaption></figure>
+</div></div></div>
+</li>
+
+<li style="animation-delay:2.4s" class="item has-cover cv-v">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-verblijf" id="verblijf"><span lang="nl">Verblijf</span><span lang="en">Stay</span><span class="mark" aria-hidden="true"></span></button>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/binnenplaats.jpg" alt="" style="object-position:40% 60%"><figcaption><span lang="nl">Slapen op Santa Maria</span><span lang="en">Staying at Santa Maria</span></figcaption></figure></div></div>
+<div class="panel" id="p-verblijf" role="region" aria-labelledby="verblijf"><div><div class="inner">
+<p lang="nl">Wij hebben gekozen voor Santa Maria omdat het – naast prachtig uitzicht, een fijne sfeer en lieve mensen – ook ruimte biedt voor het merendeel van jullie om te blijven overnachten. Op het landgoed en daaromheen zijn verschillende huizen, met appartementjes en kamers voor twee tot vijf personen. Deze locaties zijn grotendeels op loopafstand (of 1-2 minuten rijden).</p>
+<p lang="en">We chose Santa Maria because – besides a beautiful view, a lovely atmosphere and kind people – it has room for most of you to stay. On and around the estate there are several houses, with small flats and rooms for two to five people. Most are within walking distance (or a 1-2 minute drive).</p>
+<h3 class="h3"><span lang="nl">Kosten</span><span lang="en">Cost</span></h3>
+<p lang="nl">€62 per persoon per nacht, dus €186 per persoon voor het hele weekend (vrijdag-maandag). Daarbij inbegrepen zit continentaal ontbijt voor drie ochtenden, beddengoed, handdoeken en het zwembad.</p>
+<p lang="en">€62 per person per night, so €186 per person for the whole weekend (Friday to Monday). This includes continental breakfast on three mornings, bed linen, towels and the pool.</p>
+<h3 class="h3"><span lang="nl">Kamerindeling</span><span lang="en">Rooms</span></h3>
+<p lang="nl">Wil je blijven slapen? Laat het ons weten via het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>. Hoewel er veel plek is, is het moeilijk in te schatten wie hier graag gebruik van wil maken. Reageer dus zo snel mogelijk als je zeker wil zijn van een plek (first come, first served).</p>
+<p lang="en">Would you like to stay over? Let us know via the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>. Although there is plenty of room, it's hard to predict how many of you will want to stay. So please reply as soon as possible if you want to be sure of a place (first come, first served).</p>
+<h3 class="h3"><span lang="nl">Liever zelf iets zoeken?</span><span lang="en">Prefer to find your own place?</span></h3>
+<p lang="nl">Dat kan natuurlijk. Er zijn veel agriturismi in de omgeving van San Venanzo waar je kan verblijven. Houd er wel rekening mee dat het dan handig is om eigen vervoer te hebben.</p>
+<p lang="en">Of course. There are many agriturismi around San Venanzo. Keep in mind that you will then want your own transport.</p>
+
+
+</div></div></div>
+</li>
+
+<li style="animation-delay:2.5s" class="item has-cover cv-p">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-vragen" id="vragen"><span lang="nl">Vragen</span><span lang="en">Questions</span><span class="mark" aria-hidden="true"></span></button>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/zwembad.jpg" alt="" style="object-position:50% 72%"><figcaption><span lang="nl">Alles wat je nog zou willen weten</span><span lang="en">Everything else you might want to know</span></figcaption></figure></div></div>
+<div class="panel" id="p-vragen" role="region" aria-labelledby="vragen"><div><div class="inner">
+<div class="qa qa-intro"><h3><span lang="nl">Ceremoniemeesters</span><span lang="en">Masters of ceremony</span></h3>
+<p lang="nl">Wij hebben het privilege dat we het weekend niet alleen hoeven te plannen. Maar liefst zes ceremoniemeesters zijn bereid ons te helpen met de organisatie van dit bijzondere weekend: Josephine, Roos, Sterre, Marin, Irene en Jeroen. Je kan ons bereiken via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Heb je een vraag die Jelle en Freek niet mogen zien? Stuur dan direct een berichtje naar een van de ceremoniemeesters. Om aan de eerste vragen tegemoet te komen, komen hieronder de belangrijkste onderwerpen aan bod.</p>
+<p lang="en">We are lucky enough not to have to plan this weekend on our own. No fewer than six masters of ceremony have offered to help us organise this special weekend: Josephine, Roos, Sterre, Marin, Irene and Jeroen. You can reach us at <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Have a question Jelle and Freek mustn't see? Then send a message directly to one of the masters of ceremony. To answer the first questions, the main topics are covered below.</p>
+</div>
+<details class="qa"><summary><span lang="nl">Hoe is het weer?</span><span lang="en">What's the weather like?</span></summary>
+<div class="qa-a">
+<p lang="nl">Eind juni is het in Umbrië meestal warm en zonnig. 's Avonds kan het in de heuvels afkoelen: neem daarvoor een vest of jasje mee.</p>
+<p lang="en">In late June Umbria is usually warm and sunny. The hills cool down in the evening, so bring a cardigan or jacket.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Zijn kinderen welkom?</span><span lang="en">Are children welcome?</span></summary>
+<div class="qa-a">
+<p lang="nl">Denk je eraan om op een van de dagen kinderen mee te nemen? Laat het ons dan even weten, dan kunnen we er rekening mee houden. Alleen op zaterdag zouden we iedereen willen vragen zonder kinderen te komen, als dat lukt. We denken natuurlijk graag mee over een handige manier om dit te regelen.</p>
+<p lang="en">Thinking of bringing children on one of the days? Please let us know, so we can take it into account. Only on Saturday would we ask everyone to come without children, if that's possible. We're of course happy to help think of a practical way to arrange this.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Kan ik zwemmen?</span><span lang="en">Can I swim?</span></summary>
+<div class="qa-a">
+<p lang="nl">Ja, er is een zwembad (en zondag natuurlijk een poolparty). Neem je zwemkleding mee!</p>
+<p lang="en">Yes, there is a pool (and a pool party on Sunday, of course). Bring your swimwear!</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Kan ik ook alleen op zaterdag komen?</span><span lang="en">Can I come on Saturday only?</span></summary>
+<div class="qa-a">
+<p lang="nl">Ja zeker. Laat het ons dan graag even weten.</p>
+<p lang="en">Of course, but please do let us know.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Kan ik ook eerder komen of later vertrekken?</span><span lang="en">Can I arrive earlier or leave later?</span></summary>
+<div class="qa-a">
+<p lang="nl">Eerder slapen bij Santa Maria kan helaas niet. Wil je al eerder in Umbrië zijn, dan kun je natuurlijk in de omgeving iets anders boeken. Wil je na het weekend nog wat langer blijven? Laat het ons dan weten, dan kijken we wat er mogelijk is. [TBD]</p>
+<p lang="en">Unfortunately it isn't possible to stay at Santa Maria before the weekend. If you'd like to come to Umbria earlier, you can of course book somewhere else nearby. Would you like to stay on after the weekend? Let us know, and we'll see together what we can arrange. [TBD]</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Moet ik een auto huren?</span><span lang="en">Do I need a car?</span></summary>
+<div class="qa-a">
+<p lang="nl">Het is wel zo handig. De agriturismo ligt buiten het dorp en is niet makkelijk te bereiken zonder auto.</p>
+<p lang="nl">Mocht je geen beschikking hebben over een auto, laat het ons dan even weten. We zijn bezig met een carpoolschema waarmee we mogelijk kunnen organiseren dat je kan meereizen vanuit een treinstation of vliegveld. Dat is uiteraard afhankelijk van de beschikbaarheid.</p>
+<p lang="en">It certainly helps. The agriturismo is outside the village and is not easy to reach without a car.</p>
+<p lang="en">If you won't have a car, please let us know. We are working on a carpool schedule that may allow you to travel with others from a train station or airport. This of course depends on availability.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Hoe en wanneer betaal ik de overnachtingen?</span><span lang="en">How and when do I pay for the accommodation?</span></summary>
+<div class="qa-a">
+<p lang="nl">We inventariseren nu wie er wil blijven slapen (first come, first served). In de komende maanden laten we je weten hoe en wanneer je kunt betalen.</p>
+<p lang="en">We're currently taking stock of who would like to stay (first come, first served). In the coming months we'll let you know how and when to pay.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Wat als de kosten voor mij een drempel zijn?</span><span lang="en">What if the costs are a stretch for me?</span></summary>
+<div class="qa-a">
+<p lang="nl">We begrijpen goed dat het niet niets is om voor een bruiloft naar Italië te komen. We denken graag met je mee over een manier die voor jou past. Zo kunnen we bijvoorbeeld een slaapplek in een tent proberen te regelen, om de verblijfskosten te drukken. Stuur ons heel graag een berichtje als dit voor je speelt, dan zoeken we samen naar een oplossing, zodat je er hopelijk toch bij kunt zijn.</p>
+<p lang="en">We understand that coming to Italy for a wedding is no small thing. We're happy to think along with you about what works for you. For instance, we can try to arrange a place to sleep in a tent, to keep the cost of staying down. Please do send us a message if this applies to you, and we'll look for a solution together, so that you can hopefully still be there.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Wat als ik toch niet kan komen?</span><span lang="en">What if I can't come after all?</span></summary>
+<div class="qa-a">
+<p class="ital" lang="nl">[TBD: moet je de kamer dan nog betalen, en tot wanneer kun je kosteloos afzeggen?]</p>
+<p class="ital" lang="en">[TBD: do you still have to pay for the room, and until when can you cancel free of charge?]</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Welke maaltijden zijn geregeld?</span><span lang="en">Which meals are provided?</span></summary>
+<div class="qa-a">
+<p lang="nl">Het ontbijt is elke ochtend inbegrepen. Op zaterdag en zondag is ook het diner verzorgd; op vrijdag eet je op eigen gelegenheid. De lunch regel je zelf. In San Venanzo en in Marsciano zijn er mogelijkheden. We overleggen ook met de locatie of we iets kunnen regelen voor wie dat wil.</p>
+<p lang="en">Breakfast is included every morning. Dinner is provided on Saturday and Sunday; on Friday you're free to arrange your own. Lunch is not included. There are options in San Venanzo and in Marsciano. We're also talking to the venue about arranging something for those who'd like it.</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Ik wil iets zeggen of doen tijdens het feest.</span><span lang="en">I'd like to say or do something at the party.</span></summary>
+<div class="qa-a">
+<p lang="nl">Graag! Neem contact op met de ceremoniemeesters via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, of rechtstreeks met een van hen als je liever niet wilt dat Freek en Jelle weten dat je iets wilt doen of zeggen (zie de contactgegevens hieronder bij de laatste vraag).</p>
+<p lang="en">Lovely! Get in touch with the masters of ceremony at <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, or contact one of them directly if you'd rather Freek and Jelle didn't know you're planning to say or do something (see the contact details below the last question).</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Cadeau?</span><span lang="en">Gifts?</span></summary>
+<div class="qa-a">
+<p lang="nl">We realiseren ons goed dat iedereen al kosten maakt om naar Italië te komen. Daar zijn we iedereen heel dankbaar voor, dus we verwachten geen grote cadeaus. Mocht je toch iets willen doen, dan zouden we heel blij zijn met [TBD].</p>
+<p lang="en">We are aware that coming to Italy already costs everyone a fair amount. We are very grateful that you want to be there, so please don't feel obliged to bring big gifts. If you'd still like to give something, we would be very happy with [TBD].</p>
+</div>
+</details>
+<details class="qa"><summary><span lang="nl">Hoe bereiken we de ceremoniemeesters?</span><span lang="en">How do we reach the masters of ceremony?</span></summary>
+<div class="qa-a">
+<p lang="nl">Via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, of rechtstreeks:</p>
+<p lang="en">At <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, or directly:</p>
+<ul class="cm"><li><span>Roos Flach</span><a href="tel:+31611095968">+31 6 11 09 59 68</a></li><li><span>Josephine Corten</span><a href="tel:+31644763758">+31 6 44 76 37 58</a></li><li><span>Sterre Vermeulen</span><a href="tel:+31631253160">+31 6 31 25 31 60</a></li><li><span>Marin Vreeburg</span><a href="tel:+31641275178">+31 6 41 27 51 78</a></li><li><span>Irene Spierings</span><a href="tel:+31613654746">+31 6 13 65 47 46</a></li><li><span>Jeroen van Oort</span><a href="tel:+31622347446">+31 6 22 34 74 46</a></li></ul>
+</div>
+</details>
+
+
+</div></div></div>
+</li>
+
+<li style="animation-delay:2.6s" class="item">
+<button class="toggle" type="button" aria-expanded="false" aria-controls="p-rsvp" id="rsvp">RSVP<span class="mark" aria-hidden="true"></span></button>
+<div class="panel" id="p-rsvp" role="region" aria-labelledby="rsvp"><div><div class="inner">
+<div id="rsvp-form-wrap">
+<p lang="nl">Zou je via onderstaand formulier willen laten weten of je erbij bent? Vul het formulier graag in voor jezelf: we vragen iedereen, ook stellen, om het individueel in te vullen. Kun je toch niet, laat het ons dan ook even weten. We horen graag van je vóór 1 februari 2027.</p>
+<p lang="en">Would you let us know through the form below whether you can come? Please fill it in for yourself: we ask everyone, couples included, to fill it in individually. If you can't make it, do let us know too. We'd love to hear from you by 1 February 2027.</p>
+<form id="rsvp-form" novalidate>
+<div class="f" id="f-name"><label for="name"><span lang="nl">Voornaam</span><span lang="en">First name</span></label><input id="name" name="firstname" type="text" autocomplete="given-name"><p class="err"><span lang="nl">Vul je voornaam in.</span><span lang="en">Enter your first name.</span></p></div>
+<div class="f" id="f-last"><label for="lastname"><span lang="nl">Achternaam</span><span lang="en">Last name</span></label><input id="lastname" name="lastname" type="text" autocomplete="family-name"><p class="err"><span lang="nl">Vul je achternaam in.</span><span lang="en">Enter your last name.</span></p></div>
+<div class="f" id="f-email"><label for="email"><span lang="nl">E-mailadres, voor een bevestiging en updates</span><span lang="en">Email, for a confirmation and updates</span></label><input id="email" name="email" type="email" autocomplete="email"><p class="err"><span lang="nl">Vul een geldig e-mailadres in.</span><span lang="en">Enter a valid email address.</span></p></div>
+<div class="f" id="f-phone"><label for="phone"><span lang="nl">Telefoonnummer, voor als we je moeten bereiken</span><span lang="en">Phone number, in case we need to reach you</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+31 6 12 34 56 78"><p class="err"><span lang="nl">Vul een telefoonnummer in.</span><span lang="en">Enter a phone number.</span></p></div>
+<fieldset class="f" id="f-come"><legend><span lang="nl">Kom je?</span><span lang="en">Are you coming?</span></legend>
+<div class="chips">
+<label><input type="radio" name="come" value="ja"><span><span lang="nl">Ja!</span><span lang="en">Yes!</span></span></label>
+<label><input type="radio" name="come" value="waarschijnlijk"><span><span lang="nl">Waarschijnlijk</span><span lang="en">Probably</span></span></label>
+<label><input type="radio" name="come" value="nee"><span><span lang="nl">Helaas niet</span><span lang="en">Sadly not</span></span></label>
+</div><p class="err"><span lang="nl">Kies een antwoord.</span><span lang="en">Choose an answer.</span></p></fieldset>
+<div id="if-coming">
+<fieldset class="f"><legend><span lang="nl">Welke nachten blijf je slapen?</span><span lang="en">Which nights will you stay?</span></legend>
+<p class="hint"><span lang="nl">Kruis alle nachten aan die van toepassing zijn.</span><span lang="en">Tick every night that applies.</span></p>
+<div class="chips multi">
+<label><input type="checkbox" name="nights" value="vr"><span><span lang="nl">Vrijdag</span><span lang="en">Friday</span></span></label>
+<label><input type="checkbox" name="nights" value="za"><span><span lang="nl">Zaterdag</span><span lang="en">Saturday</span></span></label>
+<label><input type="checkbox" name="nights" value="zo"><span><span lang="nl">Zondag</span><span lang="en">Sunday</span></span></label>
+</div></fieldset>
+<fieldset class="f"><legend><span lang="nl">Wil je blijven slapen bij Santa Maria?</span><span lang="en">Would you like to stay at Santa Maria?</span></legend>
+<div class="chips">
+<label><input type="radio" name="stay" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
+<label><input type="radio" name="stay" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
+<label><input type="radio" name="stay" value="nee"><span><span lang="nl">Nee, ik regel zelf iets</span><span lang="en">No, I'll arrange my own</span></span></label>
+</div></fieldset>
+<fieldset class="f"><legend><span lang="nl">Hoe denk je te reizen?</span><span lang="en">How do you plan to travel?</span></legend>
+<div class="chips">
+<label><input type="radio" name="travel" value="vliegtuig"><span><span lang="nl">Vliegtuig</span><span lang="en">Plane</span></span></label>
+<label><input type="radio" name="travel" value="trein"><span><span lang="nl">Trein</span><span lang="en">Train</span></span></label>
+<label><input type="radio" name="travel" value="auto"><span><span lang="nl">Auto</span><span lang="en">Car</span></span></label>
+</div></fieldset>
+<fieldset class="f"><legend><span lang="nl">Heb je in Italië de beschikking over een auto?</span><span lang="en">Will you have a car in Italy?</span></legend>
+<div class="chips">
+<label><input type="radio" name="car" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
+<label><input type="radio" name="car" value="nee"><span><span lang="nl">Nee</span><span lang="en">No</span></span></label>
+<label><input type="radio" name="car" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
+</div></fieldset>
+</div>
+<div class="f"><label for="note"><span lang="nl">Nog iets dat we moeten weten?</span><span lang="en">Anything else we should know?</span></label><textarea id="note" name="note"></textarea></div>
+<button class="submit" type="submit" id="send"><span lang="nl">Versturen</span><span lang="en">Send</span></button>
+<p class="err send-err" id="send-err" role="alert"><span lang="nl">Er ging iets mis bij het versturen. Probeer het nog eens, of mail ons via vragen@frederickenjelle.nl.</span><span lang="en">Something went wrong while sending. Please try again, or email us at vragen@frederickenjelle.nl.</span></p>
+</form>
+</div>
+<div class="thanks" id="thanks" role="status">
+<p class="big">Grazie!</p>
+<p lang="nl">We hebben je RSVP ontvangen. Je krijgt een bevestiging per mail.</p>
+<p lang="en">We have received your RSVP. You'll get a confirmation by email.</p>
+<p class="small ital" id="preview-note"><span lang="nl">Dit is nog een voorbeeld: er wordt nog niets verstuurd.</span><span lang="en">This is still a preview: nothing is sent yet.</span></p>
+<button class="ghost" type="button" id="again"><span lang="nl">Formulier opnieuw</span><span lang="en">Fill in again</span></button>
+</div>
+
+</div></div></div>
+</li>
+
+</ul>
+<footer>
+<p class="jf">J · F</p>
+<p class="ital"><span lang="nl">San Venanzo, juni 2027</span><span lang="en">San Venanzo, June 2027</span></p>
+<p class="count" id="count" aria-live="off"></p>
+</footer>
+</nav>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  function setLang(l){
+    root.lang=l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.setLang===l));});
+    try{localStorage.setItem('jf-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
+  try{var saved=localStorage.getItem('jf-lang'); if(saved==='en'||saved==='nl') setLang(saved);}catch(e){}
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toggles=[].slice.call(document.querySelectorAll('.toggle'));
+  function panelOf(t){return document.getElementById(t.getAttribute('aria-controls'));}
+  function isOpen(o){ return o.getAttribute('aria-expanded')==='true'; }
+  function setState(o,on){ o.setAttribute('aria-expanded',String(on)); panelOf(o).classList.toggle('open',on); o.parentNode.classList.toggle('is-open',on); }
+  function still(el,fn){ el.classList.add('still'); fn(); void el.offsetHeight; el.classList.remove('still'); }
+  var barEl=document.getElementById('bar');
+  function barH(){ return barEl.offsetHeight||0; }
+  var gid=0, active=null, pageEl=document.querySelector('.page'), busy=false, desk=window.matchMedia('(min-width:960px)');
+  // calm, eased scrolling we control ourselves
+  function glide(y,dur,cb){
+    var my=++gid, y0=window.scrollY, d=y-y0, t0=null;
+    if(reduce||Math.abs(d)<2){ window.scrollTo(0,y); if(cb) cb(); return; }
+    function step(ts){ if(my!==gid) return; if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/dur), k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      window.scrollTo(0,y0+d*k); if(p<1) requestAnimationFrame(step); else if(cb) cb(); }
+    requestAnimationFrame(step);
+  }
+  function dist(y){ return Math.max(700,Math.min(1500,600+Math.abs(y-window.scrollY)*0.45)); }
+  function curOpen(){ var c=null; toggles.forEach(function(o){ if(isOpen(o)) c=o; }); return c; }
+  // change the layout without anything visibly moving
+  function keep(anchor,fn){ var b=anchor.getBoundingClientRect().top; still(pageEl,fn); var a=anchor.getBoundingClientRect().top; window.scrollTo(0,window.scrollY+(a-b)); }
+  function padFor(t){ return desk.matches?64:(t.parentNode.classList.contains('has-cover')?0:56); }
+  function setHash(id){ try{ if(id) history.replaceState(null,'','#'+id); else history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  function topOf(t){ return Math.max(0,t.parentNode.getBoundingClientRect().top+window.scrollY-padFor(t)); }
+  function others(t){ return toggles.filter(function(o){ return o!==t&&isOpen(o); }); }
+  function open(t, how){
+    how=how||{};
+    root.classList.add('settled');
+    if(how.instant){
+      others(t).forEach(function(o){ still(o.parentNode,function(){ setState(o,false); }); });
+      if(!isOpen(t)) still(t.parentNode,function(){ setState(t,true); });
+      active=t; mark(); setHash(t.id);
+      var y=topOf(t); window.scrollTo(0,y); barCheck();
+      if(how.load){ requestAnimationFrame(function(){ window.scrollTo(0,topOf(t)); }); window.addEventListener('load',function(){ setTimeout(function(){ window.scrollTo(0,topOf(t)); barCheck(); },0); },{once:true}); }
+      return;
+    }
+    if(busy) return; busy=true;
+    active=t; setState(t,true); mark(); setHash(t.id);
+    var y=topOf(t);
+    pageEl.style.minHeight=(y+window.innerHeight+20)+'px';
+    glide(y,dist(y),function(){
+      // fold the page you came from while it is out of sight
+      var o=others(t); if(o.length) keep(t,function(){ o.forEach(function(x){ setState(x,false); }); });
+      pageEl.style.minHeight=''; barCheck(); busy=false;
+    });
+  }
+  function close(t){ setState(t,false); if(active===t) active=null; mark(); setHash(''); }
+  function home(){
+    if(busy) return;
+    var cur=curOpen();
+    busy=true;
+    glide(0,dist(0),function(){ if(cur){ setState(cur,false); active=null; mark(); setHash(''); } barCheck(); busy=false; });
+  }
+  var stageFigs=[].slice.call(document.querySelectorAll('.stage figure'));
+  var curEl=document.getElementById('bar-cur'), nameEl2=document.getElementById('bar-name'), goBtns=[].slice.call(document.querySelectorAll('[data-go]'));
+  function mark(){
+    var cur=null;
+    toggles.forEach(function(o){ if(isOpen(o)) cur=o; });
+    if(active&&isOpen(active)) cur=active;
+    stageFigs.forEach(function(f){ f.classList.toggle('on', !!cur && f.dataset.for===cur.id); });
+    curEl.classList.toggle('on',!!cur); goBtns.forEach(function(g){ g.classList.toggle('cur',!!cur&&g.dataset.go===cur.id); }); if(cur){ nameEl2.innerHTML=''; var l=cur.querySelectorAll('[lang]'); if(l.length) [].forEach.call(l,function(s){ nameEl2.appendChild(s.cloneNode(true)); }); else nameEl2.textContent=cur.textContent; }
+  }
+  var menuEl=document.querySelector('.menu');
+  function stageW(){ var r=menuEl.getBoundingClientRect(); document.documentElement.style.setProperty('--stagew', Math.max(0,r.left-window.innerWidth*0.02)+'px'); }
+  window.addEventListener('resize',stageW); stageW();
+  toggles.forEach(function(t){
+    t.addEventListener('click',function(){ if(isOpen(t)) close(t); else open(t); });
+  });
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){ var t=document.getElementById(b.dataset.open); if(t) open(t); });
+  });
+  var alias={ceremoniemeesters:'vragen'};
+  function fromHash(){ var id=(location.hash||'').slice(1); id=alias[id]||id; var t=id&&document.getElementById(id); if(t&&t.classList.contains('toggle')) open(t,{instant:true,load:true}); }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+
+  // vaste balk
+  function barCheck(){ barEl.classList.toggle('show', menuEl.getBoundingClientRect().top<70); }
+  var bt=false; window.addEventListener('scroll',function(){ if(bt) return; bt=true; requestAnimationFrame(function(){ barCheck(); bt=false; }); },{passive:true});
+  barCheck();
+  // menu: switch pages behind the curtain, then lift it
+  var sheet=document.getElementById('sheet'), barBtn=document.getElementById('bar-btn');
+  function sheetOpen(on){
+    sheet.classList.toggle('open',on); sheet.setAttribute('aria-hidden',String(!on)); barBtn.setAttribute('aria-expanded',String(on));
+    root.style.overflow=on?'hidden':'';
+    if(on){ var c=sheet.querySelector('.cur')||sheet.querySelector('[data-go]'); setTimeout(function(){ c.focus({preventScroll:true}); },60); }
+  }
+  function behind(fn){ gid++; busy=false; pageEl.style.minHeight=''; root.style.overflow=''; fn(); barCheck(); setTimeout(function(){ sheetOpen(false); },60); }
+  barBtn.addEventListener('click',function(){ sheetOpen(true); });
+  document.getElementById('sheet-x').addEventListener('click',function(){ sheetOpen(false); barBtn.focus({preventScroll:true}); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet.classList.contains('open')){ sheetOpen(false); barBtn.focus({preventScroll:true}); } });
+  goBtns.forEach(function(g){ g.addEventListener('click',function(){
+    var t=document.getElementById(g.dataset.go);
+    behind(function(){ open(t,{instant:true}); });
+  }); });
+  sheet.querySelector('[data-home]').addEventListener('click',function(){ behind(function(){ goHome(); }); });
+  // instant return to the start (used behind the menu curtain)
+  function goHome(){
+    toggles.forEach(function(o){ if(isOpen(o)) still(o.parentNode,function(){ setState(o,false); }); });
+    active=null; mark(); setHash(''); window.scrollTo(0,0);
+  }
+  document.querySelector('[data-top]').addEventListener('click',function(){ home(); });
+
+  // aftellen tot 25 juni 2027
+  (function(){
+    var el=document.getElementById('count'); if(!el) return;
+    var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var d=Math.round((new Date(2027,5,25)-today)/864e5), h='';
+    if(d>1) h='<span lang="nl">Nog '+d+' dagen</span><span lang="en">'+d+' days to go</span>';
+    else if(d===1) h='<span lang="nl">Morgen!</span><span lang="en">Tomorrow!</span>';
+    else if(d<=0&&d>-4) h='<span lang="nl">Tot zo in San Venanzo</span><span lang="en">See you in San Venanzo</span>';
+    el.innerHTML=h;
+  })();
+  // kaart tekent zich als hij in beeld komt
+  (function(){
+    var m=document.getElementById('map'); if(!m) return;
+    if(reduce||!('IntersectionObserver' in window)){ m.classList.add('seen'); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.boundingClientRect.height>0){ m.classList.add('seen'); io.disconnect(); } }); },{threshold:.35});
+    io.observe(m);
+  })();
+
+  // gentle drift of the village while scrolling
+  var img=document.querySelector('.arch img');
+  if(img&&!reduce){ var ticking=false; window.addEventListener('scroll',function(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ var y=Math.min(window.scrollY,600); img.style.translate='0 '+(-y*0.06).toFixed(1)+'px'; ticking=false; }); },{passive:true}); }
+
+  // RSVP
+  var form=document.getElementById('rsvp-form'), wrap=document.getElementById('rsvp-form-wrap'), thanks=document.getElementById('thanks');
+  var ifComing=document.getElementById('if-coming');
+  form.addEventListener('change',function(e){
+    if(e.target.name==='come'){ ifComing.style.display = e.target.value==='nee' ? 'none' : ''; clearErr('f-come'); }
+  });
+  function setErr(id,on){ document.getElementById(id).classList.toggle('bad',on); }
+  function clearErr(id){ setErr(id,false); }
+  var nameEl=document.getElementById('name'), emailEl=document.getElementById('email'), phoneEl=document.getElementById('phone');
+  nameEl.addEventListener('input',function(){clearErr('f-name');});
+  var lastEl=document.getElementById('lastname'); lastEl.addEventListener('input',function(){clearErr('f-last');});
+  emailEl.addEventListener('input',function(){clearErr('f-email');});
+  phoneEl.addEventListener('input',function(){clearErr('f-phone');});
+  var RSVP_URL='https://script.google.com/macros/s/AKfycbz15pelbu66hWafPQ0TdlinNn8ofHxEWcEIJqnV3J8UDotAzd_59W1pBvRJ5tKdqzDikQ/exec';
+  if(RSVP_URL){ var pn=document.getElementById('preview-note'); if(pn) pn.style.display='none'; }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true, first=null;
+    if(!nameEl.value.trim()){ setErr('f-name',true); ok=false; first=first||nameEl; }
+    if(!lastEl.value.trim()){ setErr('f-last',true); ok=false; first=first||lastEl; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())){ setErr('f-email',true); ok=false; first=first||emailEl; }
+    if(phoneEl.value.replace(/\D/g,'').length<8){ setErr('f-phone',true); ok=false; first=first||phoneEl; }
+    if(!form.querySelector('input[name=come]:checked')){ setErr('f-come',true); ok=false; first=first||form.querySelector('input[name=come]'); }
+    if(!ok){ first.focus(); return; }
+    if(!RSVP_URL){ wrap.style.display='none'; thanks.classList.add('show'); return; }
+    var val=function(n){ var c=form.querySelector('input[name='+n+']:checked'); return c?c.value:''; };
+    var data={firstname:nameEl.value.trim(), lastname:lastEl.value.trim(), email:emailEl.value.trim(), phone:phoneEl.value.trim(),
+      come:val('come'), nights:[].map.call(form.querySelectorAll('input[name=nights]:checked'),function(c){return c.value;}).join(', '),
+      stay:val('stay'), travel:val('travel'), car:val('car'), note:(form.querySelector('#note')||{}).value||'',
+      lang:document.documentElement.lang||'nl'};
+    var btn=document.getElementById('send'), se=document.getElementById('send-err');
+    btn.disabled=true; btn.style.opacity=.6; se.style.display='none';
+    fetch(RSVP_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){ return r.json(); }).then(function(res){
+      if(!res||!res.ok) throw new Error('fail');
+      wrap.style.display='none'; thanks.classList.add('show');
+    }).catch(function(){ se.style.display='block'; }).then(function(){ btn.disabled=false; btn.style.opacity=''; });
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    form.reset(); ifComing.style.display=''; thanks.classList.remove('show'); wrap.style.display='';
+  });
+})();
+</script>
+</body>
+</html>

@@ -373,6 +373,10 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 #welkom .w-place{margin:8px 0 0;font-style:italic;font-size:18px}
 #welkom .w-go{margin:40px 0 0;background:none;border:0;border-top:1px solid rgba(247,242,231,.7);border-bottom:1px solid rgba(247,242,231,.7);padding:13px 30px 12px;color:#F7F2E7;font-family:var(--head);font-size:13px;letter-spacing:.34em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
 #welkom .w-go:hover,#welkom .w-go:focus-visible{background:#F7F2E7;color:#4F5130;text-shadow:none;outline:none}
+#welkom .w-play{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s ease}
+#welkom .w-play.show{opacity:.45;visibility:visible}
+#welkom .w-play:hover,#welkom .w-play:focus-visible{opacity:.9;outline:none}
+#welkom .w-play svg{width:30px;height:30px;overflow:visible}
 #welkom .w-lang{position:absolute;top:20px;right:22px;display:flex;gap:4px;font-family:var(--head);font-size:12px;letter-spacing:.2em}
 #welkom .w-lang button{background:none;border:0;color:#F7F2E7;opacity:.6;cursor:pointer;padding:6px}
 #welkom .w-lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px}
@@ -388,8 +392,9 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
 <body>
 <div id="welkom" role="dialog" aria-label="Welkom">
 <img class="poster" src="assets/welkom.jpg" alt="">
-<video id="w-video" muted playsinline loop preload="auto" poster="assets/welkom.jpg" aria-hidden="true"></video>
+<video id="w-video" muted autoplay playsinline webkit-playsinline loop preload="auto" poster="assets/welkom.jpg" aria-hidden="true"></video>
 <div class="shade"></div>
+<button class="w-play" type="button" id="w-play" aria-label="Video afspelen"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="#F7F2E7" stroke-width="1"/><path d="M12 9.5 L21 15 L12 20.5 Z" fill="#F7F2E7"/></svg></button>
 <div class="w-lang" role="group" aria-label="Taal / Language"><button type="button" data-set-lang="nl" aria-pressed="true">NL</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
 <div class="w-in">
 <h1 class="w-names wr" style="animation-delay:.5s">Jelle &amp; Frederick</h1>
@@ -993,9 +998,20 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
   var tc=document.getElementById('theme-color'); if(tc) tc.setAttribute('content','#2C2A1E');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce){
-    v.src='assets/welkom.mp4';
-    v.addEventListener('playing',function(){v.classList.add('on');});
-    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    v.muted=true; v.defaultMuted=true;
+    v.src=(window.innerWidth<760 && window.innerHeight>window.innerWidth)?'assets/welkom-mobiel.mp4':'assets/welkom.mp4';
+    var pb=document.getElementById('w-play');
+    v.addEventListener('playing',function(){v.classList.add('on'); if(pb) pb.classList.remove('show');});
+    v.addEventListener('pause',function(){ if(pb && !done) pb.classList.add('show'); });
+    setTimeout(function(){ if(pb && v.paused && !done) pb.classList.add('show'); },2500);
+    if(pb) pb.addEventListener('click',function(e){ e.stopPropagation(); var q=v.play(); if(q&&q.catch) q.catch(function(){}); });
+    var tryPlay=function(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
+    v.addEventListener('canplay',tryPlay);
+    v.addEventListener('loadeddata',tryPlay);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) tryPlay(); });
+    w.addEventListener('touchstart',tryPlay,{passive:true});
+    w.addEventListener('pointerdown',tryPlay);
+    tryPlay();
   }
   var done=false;
   function enter(){
@@ -1007,7 +1023,7 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
   w.addEventListener('wheel',function(e){ if(e.deltaY>10) enter(); },{passive:true});
   var ty=null; w.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
   w.addEventListener('touchmove',function(e){ if(ty!==null&&ty-e.touches[0].clientY>40) enter(); },{passive:true});
-  document.addEventListener('keydown',function(e){ if(!done&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='Escape')&&!(e.target.closest&&e.target.closest('.w-lang'))){ e.preventDefault(); enter(); } });
+  document.addEventListener('keydown',function(e){ if(!done&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='Escape')&&!(e.target.closest&&e.target.closest('.w-lang,.w-play'))){ e.preventDefault(); enter(); } });
   })();
 </script>
 </body>

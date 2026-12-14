@@ -125,7 +125,7 @@ nav{padding:34px 20px 24px}
 .part{font-family:var(--head);font-weight:400;font-size:22px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:var(--accent);margin:56px 0 18px}
 .part:first-child{margin-top:4px}
 .part::after{content:"";display:block;width:36px;height:1px;background:currentColor;margin:14px auto 0;opacity:.7}
-.dc{display:flex;justify-content:center;gap:clamp(22px,7vw,48px);margin:6px 0 30px}
+.dc{display:flex;flex-wrap:wrap;justify-content:center;column-gap:clamp(22px,7vw,48px);row-gap:18px;margin:6px 0 30px}
 .dc>div{display:flex;flex-direction:column;align-items:center;gap:6px}
 .dd{font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
 .dv{font-family:var(--head);font-size:26px;letter-spacing:.06em}
@@ -356,9 +356,48 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
   .wash{-webkit-mask-image:none;mask-image:none}
   .horizon{transform:none}
 }
+
+/* welkom */
+#welkom{position:fixed;inset:0;z-index:100;background:#2C2A1E;color:#F7F2E7;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s}
+#welkom video,#welkom .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#welkom video{opacity:0;transition:opacity 1.6s ease}
+#welkom video.on{opacity:1}
+#welkom .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(30,28,18,.18) 0%,rgba(30,28,18,.42) 70%),linear-gradient(to bottom,rgba(30,28,18,.25),rgba(30,28,18,0) 30%,rgba(30,28,18,0) 60%,rgba(30,28,18,.45))}
+#welkom .w-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 24px;text-shadow:0 1px 14px rgba(20,18,10,.35)}
+#welkom .w-k{margin:0;font-family:var(--head);font-size:12px;letter-spacing:.36em;text-transform:uppercase}
+#welkom .w-date{margin:0;font-family:var(--head);font-size:14px;letter-spacing:.3em;text-transform:uppercase}
+#welkom .w-dot{margin:0 .55em}
+#welkom .w-rule{display:block;width:36px;height:1px;background:rgba(247,242,231,.8);margin:24px 0 18px}
+#welkom .w-names{margin:0;font-family:var(--body);font-weight:400;font-size:40px;letter-spacing:.01em;line-height:1.1}
+#welkom .w-place{margin:8px 0 0;font-style:italic;font-size:18px}
+#welkom .w-go{margin:40px 0 0;background:none;border:0;border-top:1px solid rgba(247,242,231,.7);border-bottom:1px solid rgba(247,242,231,.7);padding:13px 30px 12px;color:#F7F2E7;font-family:var(--head);font-size:13px;letter-spacing:.34em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+#welkom .w-go:hover,#welkom .w-go:focus-visible{background:#F7F2E7;color:#4F5130;text-shadow:none;outline:none}
+#welkom .w-lang{position:absolute;top:20px;right:22px;display:flex;gap:4px;font-family:var(--head);font-size:12px;letter-spacing:.2em}
+#welkom .w-lang button{background:none;border:0;color:#F7F2E7;opacity:.6;cursor:pointer;padding:6px}
+#welkom .w-lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#welkom .w-credit{position:absolute;left:22px;bottom:16px;margin:0;font-size:11px;font-style:italic;opacity:.6}
+#welkom .wr{opacity:0;transform:translateY(10px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+html.welkom-open,html.welkom-open body{overflow:hidden}
+html.welkom-open .page *{animation-play-state:paused!important}
+html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
+@media (min-width:760px){#welkom .w-names{font-size:68px}#welkom .w-date{font-size:15px}#welkom .w-k{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#welkom .wr{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
+<div id="welkom" role="dialog" aria-label="Welkom">
+<img class="poster" src="assets/welkom.jpg" alt="">
+<video id="w-video" muted playsinline loop preload="auto" poster="assets/welkom.jpg" aria-hidden="true"></video>
+<div class="shade"></div>
+<div class="w-lang" role="group" aria-label="Taal / Language"><button type="button" data-set-lang="nl" aria-pressed="true">NL</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+<div class="w-in">
+<h1 class="w-names wr" style="animation-delay:.5s">Jelle &amp; Frederick</h1>
+<span class="w-rule wr" style="animation-delay:1.4s" aria-hidden="true"></span>
+<p class="w-place wr" style="animation-delay:1.9s">San Venanzo<span class="w-dot" aria-hidden="true">·</span>2027</p>
+<button class="w-go wr" type="button" id="w-go" style="animation-delay:2.5s">Avanti</button>
+</div>
+<p class="w-credit"><span lang="nl">Beelden: Gabriel Dumitru</span><span lang="en">Footage: Gabriel Dumitru</span></p>
+</div>
 <div class="page">
 <div class="bar" id="bar">
 <button class="bar-mono" type="button" data-top aria-label="Naar het begin">J &amp; F</button>
@@ -441,8 +480,7 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <path pathLength="1" d="M38.5 5.5 L39.2 7.8 L41.5 8.5 L39.2 9.2 L38.5 11.5 L37.8 9.2 L35.5 8.5 L37.8 7.8 Z"/>
 </svg>
 <h3><span lang="nl">Zaterdag 26 juni</span><span lang="en">Saturday 26 June</span></h3>
-<div class="row"><span class="t"><span lang="nl">Ochtend</span><span lang="en">Morning</span></span><span class="e"><span lang="nl">Workshops<span class="d">Voor wie wil: hardlopen, yoga, wijnproeven en mogelijk meer!</span></span><span lang="en">Workshops<span class="d">For whoever likes: running, yoga, wine tasting and perhaps more!</span></span></span></div>
-<div class="row"><span class="t"><span lang="nl">Middag</span><span lang="en">Afternoon</span></span><span class="e"><span lang="nl">Vrij<span class="d">Zwemmen, lezen, of een uitstapje naar Todi of Orvieto.</span></span><span lang="en">Free<span class="d">Swim, read, or take a trip to Todi or Orvieto.</span></span></span></div>
+<div class="row"><span class="t"><span lang="nl">Overdag</span><span lang="en">During the day</span></span><span class="e"><span lang="nl">Workshops en vrije tijd<span class="d">Voor wie wil: hardlopen, yoga, wijnproeven en mogelijk meer. Of zwemmen, lezen, of een uitstapje naar Todi of Orvieto.</span></span><span lang="en">Workshops and free time<span class="d">For whoever likes: running, yoga, wine tasting and perhaps more. Or swim, read, or take a trip to Todi or Orvieto.</span></span></span></div>
 <div class="row"><span class="t">17:00</span><span class="e"><span lang="nl">Ceremonie</span><span lang="en">Ceremony</span></span></div>
 <div class="row"><span class="t">18:30</span><span class="e">Champagne</span></div>
 <div class="row"><span class="t">20:00</span><span class="e"><span lang="nl">Diner</span><span lang="en">Dinner</span></span></div>
@@ -464,6 +502,8 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <div class="rainbow" aria-hidden="true"><span style="background:#B9473F"></span><span style="background:#C8742A"></span><span style="background:#B88A1B"></span><span style="background:#5F8E4A"></span><span style="background:#3B76A0"></span><span style="background:#76579A"></span></div>
 <div class="row"><span class="t">11:00</span><span class="e"><span lang="nl">Laat ontbijt<span class="d">Daarna een vrije ochtend.</span></span><span lang="en">Late breakfast<span class="d">Followed by a free morning.</span></span></span></div>
 <div class="row"><span class="t">16:00</span><span class="e"><span lang="nl">Poolparty met pizza<span class="d">En een drankje om het af te leren.</span></span><span lang="en">Pool party with pizza<span class="d">And a last drink to wind down.</span></span></span></div>
+
+<p class="dress"><span lang="nl">Dresscode: Riviera Italiana</span><span lang="en">Dress code: Riviera Italiana</span></p>
 </div>
 <div class="sep"></div>
 
@@ -478,11 +518,13 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 
 <li style="animation-delay:2.2s" class="item has-cover cv-p">
 <button class="toggle" type="button" aria-expanded="false" aria-controls="p-dresscode" id="dresscode"><span lang="nl">Dresscode</span><span lang="en">Dress code</span><span class="mark" aria-hidden="true"></span></button>
-<div class="cover" aria-hidden="true"><div><figure><img src="assets/smoking.jpg" alt="" style="object-position:50% 40%"><figcaption><span lang="nl">Cocktail &amp; black tie</span><span lang="en">Cocktail &amp; black tie</span></figcaption></figure></div></div>
+<div class="cover" aria-hidden="true"><div><figure><img src="assets/smoking.jpg" alt="" style="object-position:50% 40%"><figcaption><span lang="nl">Cocktail, black tie &amp; Riviera</span><span lang="en">Cocktail, black tie &amp; Riviera</span></figcaption></figure></div></div>
 <div class="panel" id="p-dresscode" role="region" aria-labelledby="dresscode"><div><div class="inner">
-<div class="dc"><div><span class="dd"><span lang="nl">Vrijdag 25 juni</span><span lang="en">Friday 25 June</span></span><span class="dv">Cocktail</span></div><div><span class="dd"><span lang="nl">Zaterdag 26 juni</span><span lang="en">Saturday 26 June</span></span><span class="dv">Black tie</span></div></div>
-<p lang="nl">Het is een feestelijk weekend, dus alles mag. Op vrijdag is de dresscode 'cocktail', op zaterdag black tie. Dat betekent dat we het leuk zouden vinden als de mannen op zaterdag in smoking komen en de vrouwen in het lang. Het is ook zomer, dus wees ondanks deze dresscode niet bang om kleur te dragen. Op zaterdag reserveren wij de kleur wit graag voor onszelf.</p>
-<p lang="en">It's a festive weekend, so anything goes. On Friday the dress code is cocktail, on Saturday black tie: we'd love the men to wear a tuxedo and the women a long dress. It's summer too, so don't be afraid of colour. On Saturday we'd like to keep white for ourselves.</p>
+<div class="dc"><div><span class="dd"><span lang="nl">Vrijdag 25 juni</span><span lang="en">Friday 25 June</span></span><span class="dv">Cocktail</span></div><div><span class="dd"><span lang="nl">Zaterdag 26 juni</span><span lang="en">Saturday 26 June</span></span><span class="dv">Black tie</span></div><div><span class="dd"><span lang="nl">Zondag 27 juni</span><span lang="en">Sunday 27 June</span></span><span class="dv">Riviera Italiana</span></div></div>
+<p lang="nl">Het is een feestelijk weekend, dus alles mag. Op vrijdag is de dresscode 'cocktail', op zaterdag black tie. Dat betekent dat we het leuk zouden vinden als de mannen op zaterdag in smoking komen en de vrouwen in het lang. Het is ook zomer, dus wees ondanks deze dresscode niet bang om kleur te dragen. Op vrijdag en zaterdag reserveren we de kleur wit graag voor onszelf.</p>
+<p lang="nl">Op zondag: Riviera Italiana. Denk aan een flinke dosis dolce vita: IJskoude Aperol Spritz aan het zwembad, grote zonnebrillen, nog grotere hoeden, flashy zwembroeken. Weinig is te gek!</p>
+<p lang="en">It's a festive weekend, so anything goes. On Friday the dress code is cocktail, on Saturday black tie: we'd love the men to wear a tuxedo and the women a long dress. It's summer too, so don't be afraid of colour. On Friday and Saturday we'd like to keep white for ourselves.</p>
+<p lang="en">On Sunday: Riviera Italiana. Think of a generous dose of dolce vita: ice-cold Aperol Spritz by the pool, big sunglasses, even bigger hats, flashy swim shorts. Nothing is too much!</p>
 
 
 </div></div></div>
@@ -492,8 +534,8 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <button class="toggle" type="button" aria-expanded="false" aria-controls="p-reis" id="reis"><span lang="nl">Reis</span><span lang="en">Travel</span><span class="mark" aria-hidden="true"></span></button>
 <div class="cover" aria-hidden="true"><div><figure><img src="assets/heuvels.jpg" alt="" style="object-position:55% 65%"><figcaption><span lang="nl">Onderweg naar San Venanzo</span><span lang="en">On the way to San Venanzo</span></figcaption></figure></div></div>
 <div class="panel" id="p-reis" role="region" aria-labelledby="reis"><div><div class="inner">
-<p lang="nl">San Venanzo ligt in het groene hart van Umbrië, tussen Perugia en Orvieto. Met een huurauto ben je het vrijst: het landgoed ligt buiten het dorp, en het openbaar vervoer is een beetje ingewikkeld.</p>
-<p lang="en">San Venanzo lies in the green heart of Umbria, between Perugia and Orvieto. A rental car gives you the most freedom: the estate is outside the village, and public transport is a bit complicated.</p>
+<p lang="nl">San Venanzo ligt in het groene hart van Umbrië, tussen Perugia en Orvieto. Met een (huur)auto ben je het meest vrij: de agriturismo ligt buiten het dorp, en het openbaar vervoer is een beetje ingewikkeld.</p>
+<p lang="en">San Venanzo lies in the green heart of Umbria, between Perugia and Orvieto. A car, hired or your own, gives you the most freedom: the agriturismo is outside the village, and public transport is a bit complicated.</p>
 <h3 class="h3"><span lang="nl">Vliegen</span><span lang="en">Flying</span></h3>
 <p lang="nl">Perugia ligt het dichtst bij, maar heeft weinig vluchten. Rome en Florence hebben de meeste keus.</p>
 <p lang="en">Perugia is closest, but has few flights. Rome and Florence offer the most choice.</p>
@@ -536,8 +578,8 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <p lang="nl">Ongeveer 1.500 km; te doen in twee dagen, met een overnachting onderweg.</p>
 <p lang="en">About 1,500 km; doable in two days, with a night on the way.</p>
 <h3 class="h3">Carpooling</h3>
-<p lang="nl">Denk je beschikking te hebben over een auto en plek over te hebben, of zoek je juist een lift? Geef het aan in het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>. Wij brengen bestuurders en meerijders met elkaar in contact, zodat je samen kunt reizen en de kosten kunt delen als dat makkelijk is.</p>
-<p lang="en">Will you have a car with seats to spare, or are you looking for a lift? Say so in the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>. We will put drivers and passengers in touch, so you can travel together and share costs if that suits you.</p>
+<p lang="nl">Heb je in Italië geen auto? Laat het ons dan weten via het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>. We kijken dan of je met iemand kunt meerijden.</p>
+<p lang="en">Won't you have a car in Italy? Let us know via the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>, and we'll see if you can ride along with someone.</p>
 <h3 class="h3"><span lang="nl">Adres</span><span lang="en">Address</span></h3>
 <p>Agriturismo Santa Maria<br>Vocabolo Cerreto Alto 57<br>05010 San Venanzo (TR)</p>
 <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Agriturismo%20Santa%20Maria%2C%20Vocabolo%20Cerreto%20Alto%2057%2C%2005010%20San%20Venanzo" target="_blank" rel="noopener"><span lang="nl">Open in Google Maps</span><span lang="en">Open in Google Maps</span></a></p>
@@ -575,7 +617,7 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <button class="toggle" type="button" aria-expanded="false" aria-controls="p-verblijf" id="verblijf"><span lang="nl">Verblijf</span><span lang="en">Stay</span><span class="mark" aria-hidden="true"></span></button>
 <div class="cover" aria-hidden="true"><div><figure><img src="assets/binnenplaats.jpg" alt="" style="object-position:40% 60%"><figcaption><span lang="nl">Slapen op Santa Maria</span><span lang="en">Staying at Santa Maria</span></figcaption></figure></div></div>
 <div class="panel" id="p-verblijf" role="region" aria-labelledby="verblijf"><div><div class="inner">
-<p lang="nl">Wij hebben gekozen voor Santa Maria omdat het – naast prachtig uitzicht, een fijne sfeer en lieve mensen – ook ruimte biedt voor het merendeel van jullie om te blijven overnachten. Op het landgoed en daaromheen zijn verschillende huizen, met appartementjes en kamers voor twee tot vijf personen. Deze locaties zijn grotendeels op loopafstand (of 1-2 minuten rijden).</p>
+<p lang="nl">Wij hebben gekozen voor Santa Maria omdat het – naast prachtig uitzicht, een fijne sfeer en lieve mensen – ook ruimte biedt voor het merendeel van jullie om te blijven overnachten. Op het terrein en daaromheen zijn verschillende huizen, met appartementjes en kamers voor twee tot vijf personen. Deze locaties zijn grotendeels op loopafstand (of 1-2 minuten rijden).</p>
 <p lang="en">We chose Santa Maria because – besides a beautiful view, a lovely atmosphere and kind people – it has room for most of you to stay. On and around the estate there are several houses, with small flats and rooms for two to five people. Most are within walking distance (or a 1-2 minute drive).</p>
 <h3 class="h3"><span lang="nl">Kosten</span><span lang="en">Cost</span></h3>
 <p lang="nl">€62 per persoon per nacht, dus €186 per persoon voor het hele weekend (vrijdag-maandag). Daarbij inbegrepen zit continentaal ontbijt voor drie ochtenden, beddengoed, handdoeken en het zwembad.</p>
@@ -596,8 +638,8 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <div class="cover" aria-hidden="true"><div><figure><img src="assets/zwembad.jpg" alt="" style="object-position:50% 72%"><figcaption><span lang="nl">Alles wat je nog zou willen weten</span><span lang="en">Everything else you might want to know</span></figcaption></figure></div></div>
 <div class="panel" id="p-vragen" role="region" aria-labelledby="vragen"><div><div class="inner">
 <div class="qa qa-intro"><h3><span lang="nl">Ceremoniemeesters</span><span lang="en">Masters of ceremony</span></h3>
-<p lang="nl">Wij hebben het privilege dat we het weekend niet alleen hoeven te plannen. Maar liefst zes ceremoniemeesters zijn bereid ons te helpen met de organisatie van dit bijzondere weekend: Josephine, Roos, Sterre, Marin, Irene en Jeroen. Je kan ons bereiken via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Heb je een vraag die Jelle en Freek niet mogen zien? Stuur dan direct een berichtje naar een van de ceremoniemeesters. Om aan de eerste vragen tegemoet te komen, komen hieronder de belangrijkste onderwerpen aan bod.</p>
-<p lang="en">We are lucky enough not to have to plan this weekend on our own. No fewer than six masters of ceremony have offered to help us organise this special weekend: Josephine, Roos, Sterre, Marin, Irene and Jeroen. You can reach us at <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Have a question Jelle and Freek mustn't see? Then send a message directly to one of the masters of ceremony. To answer the first questions, the main topics are covered below.</p>
+<p lang="nl">Wij hebben het privilege dat we het weekend niet alleen hoeven te plannen. Maar liefst zes ceremoniemeesters zijn bereid ons te helpen met de organisatie van dit bijzondere weekend: Josephine, Irene, Sterre, Jeroen, Roos en Marin. Je kan ons bereiken via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Heb je een vraag die Jelle en Freek niet mogen zien? Stuur dan direct een berichtje naar een van de ceremoniemeesters. Om aan de eerste vragen tegemoet te komen, komen hieronder de belangrijkste onderwerpen aan bod.</p>
+<p lang="en">We are lucky enough not to have to plan this weekend on our own. No fewer than six masters of ceremony have offered to help us organise this special weekend: Josephine, Irene, Sterre, Jeroen, Roos and Marin. You can reach us at <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>. Have a question Jelle and Freek mustn't see? Then send a message directly to one of the masters of ceremony. To answer the first questions, the main topics are covered below.</p>
 </div>
 <details class="qa"><summary><span lang="nl">Hoe is het weer?</span><span lang="en">What's the weather like?</span></summary>
 <div class="qa-a">
@@ -607,8 +649,8 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 </details>
 <details class="qa"><summary><span lang="nl">Zijn kinderen welkom?</span><span lang="en">Are children welcome?</span></summary>
 <div class="qa-a">
-<p lang="nl">Denk je eraan om op een van de dagen kinderen mee te nemen? Laat het ons dan even weten, dan kunnen we er rekening mee houden. Alleen op zaterdag zouden we iedereen willen vragen zonder kinderen te komen, als dat lukt. We denken natuurlijk graag mee over een handige manier om dit te regelen.</p>
-<p lang="en">Thinking of bringing children on one of the days? Please let us know, so we can take it into account. Only on Saturday would we ask everyone to come without children, if that's possible. We're of course happy to help think of a practical way to arrange this.</p>
+<p lang="nl">Alleen op zaterdag zouden we iedereen willen vragen zonder kinderen te komen, als dat lukt. We denken natuurlijk graag mee over een handige manier om dit te regelen. Denk je eraan om op een van de dagen kinderen mee te nemen? Laat het ons dan even weten, dan kunnen we er rekening mee houden.</p>
+<p lang="en">Only on Saturday would we ask everyone to come without children, if that's possible. We're of course happy to help think of a practical way to arrange this. Thinking of bringing children on one of the days? Please let us know, so we can take it into account.</p>
 </div>
 </details>
 <details class="qa"><summary><span lang="nl">Kan ik zwemmen?</span><span lang="en">Can I swim?</span></summary>
@@ -645,14 +687,14 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 </details>
 <details class="qa"><summary><span lang="nl">Wat als de kosten voor mij een drempel zijn?</span><span lang="en">What if the costs are a stretch for me?</span></summary>
 <div class="qa-a">
-<p lang="nl">We begrijpen goed dat het niet niets is om voor een bruiloft naar Italië te komen. We denken graag met je mee over een manier die voor jou past. Zo kunnen we bijvoorbeeld een slaapplek in een tent proberen te regelen, om de verblijfskosten te drukken. Stuur ons heel graag een berichtje als dit voor je speelt, dan zoeken we samen naar een oplossing, zodat je er hopelijk toch bij kunt zijn.</p>
-<p lang="en">We understand that coming to Italy for a wedding is no small thing. We're happy to think along with you about what works for you. For instance, we can try to arrange a place to sleep in a tent, to keep the cost of staying down. Please do send us a message if this applies to you, and we'll look for a solution together, so that you can hopefully still be there.</p>
+<p lang="nl">We begrijpen goed dat het niet niets is om voor een bruiloft naar Italië te komen. We denken graag met je mee over een manier die voor jou past. Stuur ons heel graag een berichtje als dit voor je speelt, dan zoeken we samen naar een oplossing, zodat je er hopelijk toch bij kunt zijn.</p>
+<p lang="en">We understand that coming to Italy for a wedding is no small thing. We're happy to think along with you about what works for you. Please do send us a message if this applies to you, and we'll look for a solution together, so that you can hopefully still be there.</p>
 </div>
 </details>
 <details class="qa"><summary><span lang="nl">Wat als ik toch niet kan komen?</span><span lang="en">What if I can't come after all?</span></summary>
 <div class="qa-a">
-<p class="ital" lang="nl">[TBD: moet je de kamer dan nog betalen, en tot wanneer kun je kosteloos afzeggen?]</p>
-<p class="ital" lang="en">[TBD: do you still have to pay for the room, and until when can you cancel free of charge?]</p>
+<p lang="nl">Laat het ons dan zo snel mogelijk weten. Mocht je op Santa Maria blijven slapen, dan hoor je te zijner tijd wat de deadline is voor de definitieve bevestiging van je kamer.</p>
+<p lang="en">Please let us know as soon as possible. If you're staying at Santa Maria, you'll hear in due course what the deadline is for the final confirmation of your room.</p>
 </div>
 </details>
 <details class="qa"><summary><span lang="nl">Welke maaltijden zijn geregeld?</span><span lang="en">Which meals are provided?</span></summary>
@@ -677,7 +719,7 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <div class="qa-a">
 <p lang="nl">Via <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, of rechtstreeks:</p>
 <p lang="en">At <a href="mailto:vragen@frederickenjelle.nl">vragen@frederickenjelle.nl</a>, or directly:</p>
-<ul class="cm"><li><span>Roos Flach</span><a href="tel:+31611095968">+31 6 11 09 59 68</a></li><li><span>Josephine Corten</span><a href="tel:+31644763758">+31 6 44 76 37 58</a></li><li><span>Sterre Vermeulen</span><a href="tel:+31631253160">+31 6 31 25 31 60</a></li><li><span>Marin Vreeburg</span><a href="tel:+31641275178">+31 6 41 27 51 78</a></li><li><span>Irene Spierings</span><a href="tel:+31613654746">+31 6 13 65 47 46</a></li><li><span>Jeroen van Oort</span><a href="tel:+31622347446">+31 6 22 34 74 46</a></li></ul>
+<ul class="cm"><li><span>Josephine Corten</span><a href="tel:+31644763758">+31 6 44 76 37 58</a></li><li><span>Irene Spierings</span><a href="tel:+31613654746">+31 6 13 65 47 46</a></li><li><span>Sterre Vermeulen</span><a href="tel:+31631253160">+31 6 31 25 31 60</a></li><li><span>Jeroen van Oort</span><a href="tel:+31622347446">+31 6 22 34 74 46</a></li><li><span>Roos Flach</span><a href="tel:+31611095968">+31 6 11 09 59 68</a></li><li><span>Marin Vreeburg</span><a href="tel:+31641275178">+31 6 41 27 51 78</a></li></ul>
 </div>
 </details>
 
@@ -703,18 +745,18 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <label><input type="radio" name="come" value="nee"><span><span lang="nl">Helaas niet</span><span lang="en">Sadly not</span></span></label>
 </div><p class="err"><span lang="nl">Kies een antwoord.</span><span lang="en">Choose an answer.</span></p></fieldset>
 <div id="if-coming">
+<fieldset class="f"><legend><span lang="nl">Wil je blijven slapen bij Santa Maria?</span><span lang="en">Would you like to stay at Santa Maria?</span></legend>
+<div class="chips">
+<label><input type="radio" name="stay" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
+<label><input type="radio" name="stay" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
+<label><input type="radio" name="stay" value="nee"><span><span lang="nl">Nee, ik regel zelf iets</span><span lang="en">No, I'll arrange my own</span></span></label>
+</div></fieldset>
 <fieldset class="f"><legend><span lang="nl">Welke nachten blijf je slapen?</span><span lang="en">Which nights will you stay?</span></legend>
 <p class="hint"><span lang="nl">Kruis alle nachten aan die van toepassing zijn.</span><span lang="en">Tick every night that applies.</span></p>
 <div class="chips multi">
 <label><input type="checkbox" name="nights" value="vr"><span><span lang="nl">Vrijdag</span><span lang="en">Friday</span></span></label>
 <label><input type="checkbox" name="nights" value="za"><span><span lang="nl">Zaterdag</span><span lang="en">Saturday</span></span></label>
 <label><input type="checkbox" name="nights" value="zo"><span><span lang="nl">Zondag</span><span lang="en">Sunday</span></span></label>
-</div></fieldset>
-<fieldset class="f"><legend><span lang="nl">Wil je blijven slapen bij Santa Maria?</span><span lang="en">Would you like to stay at Santa Maria?</span></legend>
-<div class="chips">
-<label><input type="radio" name="stay" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
-<label><input type="radio" name="stay" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
-<label><input type="radio" name="stay" value="nee"><span><span lang="nl">Nee, ik regel zelf iets</span><span lang="en">No, I'll arrange my own</span></span></label>
 </div></fieldset>
 <fieldset class="f"><legend><span lang="nl">Hoe denk je te reizen?</span><span lang="en">How do you plan to travel?</span></legend>
 <div class="chips">
@@ -727,6 +769,12 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 <label><input type="radio" name="car" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
 <label><input type="radio" name="car" value="nee"><span><span lang="nl">Nee</span><span lang="en">No</span></span></label>
 <label><input type="radio" name="car" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
+</div></fieldset>
+<fieldset class="f"><legend><span lang="nl">Denk je een lift nodig te hebben naar de agriturismo?</span><span lang="en">Do you think you'll need a lift to the agriturismo?</span></legend>
+<div class="chips">
+<label><input type="radio" name="lift" value="ja"><span><span lang="nl">Ja</span><span lang="en">Yes</span></span></label>
+<label><input type="radio" name="lift" value="nee"><span><span lang="nl">Nee</span><span lang="en">No</span></span></label>
+<label><input type="radio" name="lift" value="weet niet"><span><span lang="nl">Weet ik nog niet</span><span lang="en">Not sure yet</span></span></label>
 </div></fieldset>
 </div>
 <div class="f"><label for="note"><span lang="nl">Nog iets dat we moeten weten?</span><span lang="en">Anything else we should know?</span></label><textarea id="note" name="note"></textarea></div>
@@ -921,7 +969,7 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
     var val=function(n){ var c=form.querySelector('input[name='+n+']:checked'); return c?c.value:''; };
     var data={firstname:nameEl.value.trim(), lastname:lastEl.value.trim(), email:emailEl.value.trim(), phone:phoneEl.value.trim(),
       come:val('come'), nights:[].map.call(form.querySelectorAll('input[name=nights]:checked'),function(c){return c.value;}).join(', '),
-      stay:val('stay'), travel:val('travel'), car:val('car'), note:(form.querySelector('#note')||{}).value||'',
+      stay:val('stay'), travel:val('travel'), car:val('car')+(val('lift')?' · lift nodig: '+val('lift'):''), note:(form.querySelector('#note')||{}).value||'',
       lang:document.documentElement.lang||'nl'};
     var btn=document.getElementById('send'), se=document.getElementById('send-err');
     btn.disabled=true; btn.style.opacity=.6; se.style.display='none';
@@ -934,6 +982,31 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
     form.reset(); ifComing.style.display=''; thanks.classList.remove('show'); wrap.style.display='';
   });
 })();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, w=document.getElementById('welkom'), v=document.getElementById('w-video');
+  var skip=!!location.hash;
+  if(skip){ w.parentNode.removeChild(w); return; }
+  root.classList.add('welkom-open');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    v.src='assets/welkom.mp4';
+    v.addEventListener('playing',function(){v.classList.add('on');});
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  var done=false;
+  function enter(){
+    if(done) return; done=true;
+    root.classList.add('welkom-weg'); root.classList.remove('welkom-open'); window.scrollTo(0,0);
+    setTimeout(function(){ v.pause(); v.removeAttribute('src'); v.load(); if(w.parentNode) w.parentNode.removeChild(w); },1300);
+  }
+  document.getElementById('w-go').addEventListener('click',enter);
+  w.addEventListener('wheel',function(e){ if(e.deltaY>10) enter(); },{passive:true});
+  var ty=null; w.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
+  w.addEventListener('touchmove',function(e){ if(ty!==null&&ty-e.touches[0].clientY>40) enter(); },{passive:true});
+  document.addEventListener('keydown',function(e){ if(!done&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='Escape')&&!(e.target.closest&&e.target.closest('.w-lang'))){ e.preventDefault(); enter(); } });
+  })();
 </script>
 </body>
 </html>

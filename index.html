@@ -823,6 +823,9 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
   }
   document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);});});
   try{var saved=localStorage.getItem('jf-lang'); if(saved==='en'||saved==='nl') setLang(saved);}catch(e){}
+  // taal via de link: frederickenjelle.nl/?lang=en (of /en); daarna het adres weer schoon
+  try{var q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='nl'){ setLang(q);
+    history.replaceState(null,'',location.pathname+location.hash); }}catch(e){}
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var toggles=[].slice.call(document.querySelectorAll('.toggle'));

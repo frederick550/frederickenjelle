@@ -361,7 +361,7 @@ footer .jf{font-family:var(--head);letter-spacing:.3em;margin:0 0 4px}
 /* welkom */
 #welkom{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:100;background:#2C2A1E;color:#F7F2E7;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s}
 #welkom video,#welkom .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#welkom video{opacity:0;transition:opacity 1.6s ease}
+#welkom video{opacity:0}
 #welkom video.on{opacity:1}
 #welkom .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(30,28,18,.18) 0%,rgba(30,28,18,.42) 70%),linear-gradient(to bottom,rgba(30,28,18,.25),rgba(30,28,18,0) 30%,rgba(30,28,18,0) 60%,rgba(30,28,18,.45))}
 #welkom .w-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 24px;text-shadow:0 1px 14px rgba(20,18,10,.35)}
@@ -388,6 +388,22 @@ html.welkom-open .page *{animation-play-state:paused!important}
 html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
 @media (min-width:760px){#welkom .w-names{font-size:68px}#welkom .w-date{font-size:15px}#welkom .w-k{font-size:13px}}
 @media (prefers-reduced-motion:reduce){#welkom .wr{opacity:1;transform:none;animation:none}}
+
+/* dresscode: icoontjes die de collage openen */
+.dci-h{margin:0 0 6px;text-align:center;font-style:italic;font-size:16px;color:#4F5130}
+.dci-k{margin:30px 0 4px;text-align:center;font-family:var(--head);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#8C5F1F}
+.dci-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:600px;margin:0 auto}
+.dci{all:unset;cursor:zoom-in;display:block;text-align:center;-webkit-tap-highlight-color:transparent}
+.dci img{display:block;width:100%;height:auto;transition:transform .35s ease}
+.dci:hover img,.dci:focus-visible img{transform:scale(1.04)}
+.dci:focus-visible{outline:1px solid #8C5F1F;outline-offset:2px}
+.dci i{display:block;margin-top:-4px;font-family:var(--body);font-size:15px;color:#8C5F1F;text-decoration:underline;text-decoration-color:rgba(140,95,31,.35);text-underline-offset:3px}
+.mood-lb{position:fixed;inset:0;z-index:200;background:rgba(247,242,231,.97);display:flex;align-items:center;justify-content:center;
+ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;cursor:zoom-out;padding:16px;box-sizing:border-box}
+.mood-lb.show{opacity:1;visibility:visible;transition:opacity .35s ease}
+.mood-lb img{max-height:100%;max-width:100%;border:8px solid #fff;box-sizing:border-box;box-shadow:0 20px 50px -20px rgba(44,42,30,.45)}
+.mood-lb button{position:absolute;top:14px;right:16px;all:unset;position:absolute;top:12px;right:18px;font:26px/1 var(--body);color:#4F5130;cursor:pointer}
+@media (max-width:759px){.dci-row{gap:2px}.dci i{font-size:13px}}
 </style>
 </head>
 <body>
@@ -532,8 +548,7 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
 <p lang="nl">Op zondag: Riviera Italiana. Denk aan een flinke dosis dolce vita: IJskoude Aperol Spritz aan het zwembad, grote zonnebrillen, nog grotere hoeden, flashy zwembroeken. Weinig is te gek!</p>
 <p lang="en">It's a festive weekend, so anything goes. On Friday the dress code is cocktail, on Saturday black tie: we'd love the men to wear a tuxedo and the women a long dress. It's summer too, so don't be afraid of colour. On Friday and Saturday we'd like to keep white for ourselves.</p>
 <p lang="en">On Sunday: Riviera Italiana. Think of a generous dose of dolce vita: ice-cold Aperol Spritz by the pool, big sunglasses, even bigger hats, flashy swim shorts. Nothing is too much!</p>
-
-
+<p class="dci-k"><span lang="nl">Ter inspiratie</span><span lang="en">For inspiration</span></p><p class="dci-h"><span lang="nl">Klik op een dag om de collage te bekijken.</span><span lang="en">Click on a day to see the collage.</span></p><div class="dci-row"><button class="dci" type="button" data-src="assets/mood-vrijdag.jpg" aria-label="Collage vrijdag / Friday"><img src="assets/icoon-vrijdag.webp" alt="" loading="lazy" width="600" height="600"><i>Cocktail</i></button><button class="dci" type="button" data-src="assets/mood-zaterdag.jpg" aria-label="Collage zaterdag / Saturday"><img src="assets/icoon-zaterdag.webp" alt="" loading="lazy" width="600" height="600"><i>Black tie</i></button><button class="dci" type="button" data-src="assets/mood-zondag.jpg" aria-label="Collage zondag / Sunday"><img src="assets/icoon-zondag.webp" alt="" loading="lazy" width="600" height="600"><i>Riviera Italiana</i></button></div>
 </div></div></div>
 </li>
 
@@ -630,8 +645,8 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
 <p lang="nl">€62 per persoon per nacht, dus €186 per persoon voor het hele weekend (vrijdag-maandag). Daarbij inbegrepen zit continentaal ontbijt voor drie ochtenden, beddengoed, handdoeken en het zwembad.</p>
 <p lang="en">€62 per person per night, so €186 per person for the whole weekend (Friday to Monday). This includes continental breakfast on three mornings, bed linen, towels and the pool.</p>
 <h3 class="h3"><span lang="nl">Kamerindeling</span><span lang="en">Rooms</span></h3>
-<p lang="nl">Wil je blijven slapen? Laat het ons weten via het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>. Hoewel er veel plek is, is het moeilijk in te schatten wie hier graag gebruik van wil maken. Reageer dus zo snel mogelijk als je zeker wil zijn van een plek (first come, first served).</p>
-<p lang="en">Would you like to stay over? Let us know via the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>. Although there is plenty of room, it's hard to predict how many of you will want to stay. So please reply as soon as possible if you want to be sure of a place (first come, first served).</p>
+<p lang="nl">Wil je blijven slapen? Santa Maria heeft plek voor het merendeel van jullie. Of er voor iedereen plek is, hangt af van hoeveel interesse er is en hoe we de kamers kunnen verdelen. Laat het ons daarom weten via het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>; we delen de plekken in op volgorde van aanmelding. Mocht het vol raken, dan helpen we je natuurlijk graag om iets in de buurt te vinden.</p> <p lang="nl">Santa Maria heeft appartementjes en kamers van verschillende grootte. Op basis van de aanmeldingen maken wij, in overleg met jullie, een voorstel voor de kamerindeling. Het kan dus zijn dat je een appartement of badkamer met anderen deelt. Heb je daarin een sterke voorkeur? Laat het ons weten bij de opmerkingen in het <button class="linkbtn" type="button" data-open="rsvp">RSVP-formulier</button>, dan houden we er zoveel mogelijk rekening mee.</p>
+<p lang="en">Would you like to stay over? Santa Maria has room for most of you. Whether there is room for everyone depends on how much interest there is and how we can divide the rooms. So do let us know via the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button>; we allocate places in order of reply. Should it fill up, we will of course gladly help you find somewhere nearby.</p> <p lang="en">Santa Maria has small apartments and rooms of different sizes. Based on the replies, we will propose a room allocation, in consultation with you. This means you may share an apartment or bathroom with others. Do you have a strong preference? Let us know in the comments of the <button class="linkbtn" type="button" data-open="rsvp">RSVP form</button> and we will take it into account as much as we can.</p>
 <h3 class="h3"><span lang="nl">Liever zelf iets zoeken?</span><span lang="en">Prefer to find your own place?</span></h3>
 <p lang="nl">Dat kan natuurlijk. Er zijn veel agriturismi in de omgeving van San Venanzo waar je kan verblijven. Houd er wel rekening mee dat het dan handig is om eigen vervoer te hebben.</p>
 <p lang="en">Of course. There are many agriturismi around San Venanzo. Keep in mind that you will then want your own transport.</p>
@@ -1009,17 +1024,25 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
     v.muted=true; v.defaultMuted=true;
     v.src=(window.innerWidth<760 && window.innerHeight>window.innerWidth)?'assets/welkom-mobiel.mp4':'assets/welkom.mp4';
     var pb=document.getElementById('w-play');
-    v.addEventListener('playing',function(){v.classList.add('on'); if(pb) pb.classList.remove('show');});
+    v.addEventListener('playing',function(){
+      // het stilstaande beeld is precies het eerste beeld: zonder fade wisselen zodra dat beeld getekend is
+      var show=function(){ v.classList.add('on'); };
+      if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else setTimeout(show,60);
+      if(pb) pb.classList.remove('show');});
     v.addEventListener('pause',function(){ if(pb && !done) pb.classList.add('show'); });
     setTimeout(function(){ if(pb && v.paused && !done) pb.classList.add('show'); },2500);
     if(pb) pb.addEventListener('click',function(e){ e.stopPropagation(); var q=v.play(); if(q&&q.catch) q.catch(function(){}); });
     var tryPlay=function(){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); };
-    v.addEventListener('canplay',tryPlay);
-    v.addEventListener('loadeddata',tryPlay);
-    document.addEventListener('visibilitychange',function(){ if(!document.hidden) tryPlay(); });
-    w.addEventListener('touchstart',tryPlay,{passive:true});
-    w.addEventListener('pointerdown',tryPlay);
-    tryPlay();
+    // pas starten als er een paar seconden klaarstaan (anders hapert de eerste seconde);
+    // tot dan staat het stilstaande beeld er, dat gelijk is aan het eerste beeld
+    var ready=false, go=function(){ if(ready) return; ready=true; tryPlay(); };
+    var enough=function(){ try{ var b=v.buffered; if(b.length && b.end(0)>=3) go(); }catch(e){} };
+    v.addEventListener('canplaythrough',go);
+    v.addEventListener('progress',enough);
+    v.addEventListener('loadeddata',function(){ enough(); setTimeout(go,2500); });
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden && ready) tryPlay(); });
+    w.addEventListener('touchstart',go,{passive:true});
+    w.addEventListener('pointerdown',go);
   }
   var done=false;
   function enter(){
@@ -1034,5 +1057,10 @@ html.welkom-weg #welkom{opacity:0;visibility:hidden;pointer-events:none}
   document.addEventListener('keydown',function(e){ if(!done&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='Escape')&&!(e.target.closest&&e.target.closest('.w-lang,.w-play'))){ e.preventDefault(); enter(); } });
   })();
 </script>
+<div class="mood-lb" id="mood-lb" role="dialog" aria-modal="true" aria-hidden="true"><img alt=""><button type="button" aria-label="Sluiten / Close">×</button></div>
+<script>(function(){var lb=document.getElementById('mood-lb'),im=lb.querySelector('img');
+function close(){lb.classList.remove('show');lb.setAttribute('aria-hidden','true');}
+[].forEach.call(document.querySelectorAll('.dci'),function(b){b.addEventListener('click',function(){im.src=b.getAttribute('data-src');lb.classList.add('show');lb.setAttribute('aria-hidden','false');});});
+lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
 </body>
 </html>
